@@ -1,0 +1,1759 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>가상화 기반 Solution Engineer Academy | 굿모닝아이텍(주) × 한국정보교육원</title>
+  <meta name="description" content="2027 K-디지털 트레이닝 첨단산업·디지털 선도기업 아카데미 - 굿모닝아이텍(주) × 한국정보교육원 공동 운영 가상화 기반 Solution Engineer Academy" />
+  <!-- Pretendard & Plus Jakarta Sans Web Font -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', 'Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Pretendard', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    }
+
+    body {
+      color: #0f172a;
+      background-color: #f3f7ff;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hero-bg-mesh {
+      background-color: #f4f8ff;
+      background-image:
+        radial-gradient(at 12% 18%, rgba(16, 185, 129, 0.16) 0px, transparent 48%),
+        radial-gradient(at 88% 12%, rgba(37, 99, 235, 0.2) 0px, transparent 52%),
+        radial-gradient(at 52% 88%, rgba(14, 165, 233, 0.16) 0px, transparent 52%),
+        radial-gradient(at 80% 75%, rgba(99, 102, 241, 0.12) 0px, transparent 45%);
+    }
+
+    .tech-grid-pattern {
+      background-size: 32px 32px;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.18) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.18) 1px, transparent 1px);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px) scale(0.985);
+      transition:
+        opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .bento-card {
+      transition:
+        transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.2s ease,
+        opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .bento-card:hover,
+    .reveal.active.bento-card:hover {
+      transform: translateY(-4px);
+      box-shadow:
+        0 20px 35px -10px rgba(37, 99, 235, 0.14),
+        0 8px 16px -6px rgba(15, 23, 42, 0.06);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .bento-card, .bento-card:hover { transition: none; transform: none; }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#f3f7ff] text-slate-900">
+
+  <!-- 상단 고정 네비게이션 헤더 -->
+  <header class="sticky top-0 z-50 bg-white/85 backdrop-blur-md border-b border-blue-100/90 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- 좌측 공동 운영 로고 이미지 -->
+      <a href="#" class="flex items-center shrink-0 py-1 rounded-lg" aria-label="굿모닝아이텍 × 한국정보교육원 홈">
+        <img
+          src="https://postfiles.pstatic.net/MjAyNjEyMDRfMjM2/MDAxNzk2MzU1NzY2MzI2.pFghhKOH3YQNJkfv7jkD9-kwmadHozCK5l3Wu_ttZ5gg.mfYvvzuLg2HC2JWeDob9VaP_Gakrp-G0hM4LgTaVWacg.PNG/git_logo.png?type=w773"
+          alt="굿모닝아이텍(주) × 한국정보교육원"
+          referrerpolicy="no-referrer"
+          class="h-8 sm:h-10 w-auto object-contain mix-blend-multiply"
+          onerror="this.outerHTML='<span class=\'font-extrabold text-sm sm:text-base tracking-tight text-slate-900\'>굿모닝아이텍(주) <span class=\'text-blue-600\'>×</span> 한국정보교육원</span>'"
+        />
+      </a>
+
+      <!-- 중앙 메뉴 링크 -->
+      <nav aria-label="주요 메뉴" class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-600">
+        <a href="#why" class="hover:text-blue-600 transition-colors whitespace-nowrap">과정특징</a>
+        <a href="#career" class="hover:text-blue-600 transition-colors whitespace-nowrap">채용연계</a>
+        <a href="#curriculum" class="hover:text-blue-600 transition-colors whitespace-nowrap">커리큘럼</a>
+        <a href="#projects" class="hover:text-blue-600 transition-colors whitespace-nowrap">프로젝트</a>
+        <a href="#partners" class="hover:text-blue-600 transition-colors whitespace-nowrap">운영기관</a>
+        <a href="#eligibility" class="hover:text-blue-600 transition-colors whitespace-nowrap">지원·일정</a>
+        <a href="#faq" class="hover:text-blue-600 transition-colors whitespace-nowrap">FAQ</a>
+      </nav>
+
+      <!-- 우측 CTA 버튼 -->
+      <div class="flex items-center gap-2 shrink-0">
+        <a
+          href="#apply"
+          class="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-xl shadow-sm shadow-blue-600/20 hover:shadow-md transition-all inline-flex items-center gap-1.5 whitespace-nowrap"
+        >
+          <span>수강 상담 신청</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 메인 배너 (Hero Section) -->
+    <section class="relative hero-bg-mesh tech-grid-pattern pt-14 pb-16 sm:pt-20 sm:pb-24 border-b border-blue-100/80 overflow-hidden">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10 text-center reveal active">
+        <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-blue-200/80 shadow-sm text-xs sm:text-sm font-bold text-blue-700 mb-6">
+          <span>2027 K-디지털 트레이닝</span>
+          <span class="text-blue-300">·</span>
+          <span>첨단산업·디지털 선도기업 아카데미</span>
+        </div>
+
+        <p class="text-base sm:text-xl font-extrabold text-slate-700 mb-2 tracking-tight">가상화 기반</p>
+
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.15] mb-6 mx-auto max-w-4xl" style="text-wrap: balance;">
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-sky-500 to-emerald-500">
+            Solution Engineer Academy
+          </span>
+        </h1>
+
+        <p class="text-base sm:text-xl text-slate-600 font-medium max-w-3xl mx-auto mb-8 leading-relaxed">
+          굿모닝아이텍(주)가 과정을 설계하고 수료생을 채용전형으로 연계하며,<br />
+          BHA 인증기관 한국정보교육원이 함께 운영하는 6개월 과정입니다.<br />
+          <strong class="text-slate-900 font-extrabold">연 2회, 기수당 20명만 선발합니다.</strong>
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-14">
+          <a
+            href="#apply"
+            class="w-full sm:w-auto bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 hover:from-blue-700 hover:to-indigo-800 text-white font-bold text-base sm:text-lg px-8 py-4 rounded-2xl shadow-lg shadow-blue-600/20 hover:shadow-xl hover:-translate-y-0.5 transition-all inline-flex items-center justify-center gap-2 whitespace-nowrap"
+          >
+            <span>수강 상담 신청</span>
+            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+          </a>
+        </div>
+
+        <!-- 핵심 훈련 정보 요약 Bento Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-left max-w-5xl mx-auto">
+          <div class="bg-white/95 border border-blue-100 rounded-3xl p-5 shadow-sm bento-card">
+            <div class="flex items-center gap-3 mb-2">
+              <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                <i data-lucide="calendar" class="w-4 h-4"></i>
+              </div>
+              <span class="text-xs font-bold text-slate-400">훈련기간</span>
+            </div>
+            <p class="text-base sm:text-lg font-extrabold text-slate-900 tabular-nums">6개월 · 965시간</p>
+          </div>
+
+          <div class="bg-white/95 border border-blue-100 rounded-3xl p-5 shadow-sm bento-card">
+            <div class="flex items-center gap-3 mb-2">
+              <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+                <i data-lucide="map-pin" class="w-4 h-4"></i>
+              </div>
+              <span class="text-xs font-bold text-slate-400">훈련장소</span>
+            </div>
+            <p class="text-base sm:text-lg font-extrabold text-slate-900">신림선(당곡역)</p>
+          </div>
+
+          <div class="bg-white/95 border border-blue-100 rounded-3xl p-5 shadow-sm bento-card">
+            <div class="flex items-center gap-3 mb-2">
+              <div class="w-9 h-9 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
+                <i data-lucide="clock" class="w-4 h-4"></i>
+              </div>
+              <span class="text-xs font-bold text-slate-400">훈련방식</span>
+            </div>
+            <p class="text-base sm:text-lg font-extrabold text-slate-900 tabular-nums">100% 집체 · 09:00~18:00</p>
+          </div>
+
+          <div class="bg-white/95 border border-emerald-200/80 rounded-3xl p-5 shadow-sm bento-card">
+            <div class="flex items-center gap-3 mb-2">
+              <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                <i data-lucide="users" class="w-4 h-4"></i>
+              </div>
+              <span class="text-xs font-bold text-emerald-600">선발인원</span>
+            </div>
+            <p class="text-base sm:text-lg font-extrabold text-slate-900 tabular-nums">20명 <span class="text-xs font-bold text-slate-500">(상·하반기 각 20명)</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 기수당 선발 인원 및 취업 목표 / 주요 지표 섹션 -->
+    <section class="py-14 sm:py-20 bg-gradient-to-b from-[#edf4ff] via-[#f2f7ff] to-[#eaf6ff] border-b border-blue-100/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
+        <!-- 기수당 20명 정원 배정 시각화 카드 -->
+        <div class="bg-white/95 border border-blue-100 rounded-3xl p-7 sm:p-9 shadow-sm bento-card reveal">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+            <div>
+              <span class="text-xs font-extrabold tracking-wider text-blue-600 uppercase">RECRUITMENT &amp; HIRING TARGET</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">기수당 선발 인원 20명 · 전원 취업 목표</h2>
+              <p class="text-sm text-slate-600 font-medium mt-1">상반기 1기 · 하반기 2기 각 20명 선발 · 수료 후 취업까지 전원 지원</p>
+            </div>
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 font-extrabold text-sm shrink-0">
+              <i data-lucide="target" class="w-4 h-4"></i>
+              <span>취업 목표 20명 전원</span>
+            </div>
+          </div>
+
+          <!-- 20칸 정원 슬롯 시각화 -->
+          <div class="mt-6">
+            <div class="grid grid-cols-10 sm:grid-cols-20 gap-1.5 mb-5" aria-label="기수당 정원 20명 채용 목표 구성">
+              <!-- 1~10: 굿모닝아이텍 채용 목표 -->
+              <div class="h-9 rounded-lg bg-blue-600 text-white text-[11px] font-bold flex items-center justify-center shadow-xs" title="굿모닝아이텍(주) 채용 목표">1</div>
+              <div class="h-9 rounded-lg bg-blue-600 text-white text-[11px] font-bold flex items-center justify-center shadow-xs" title="굿모닝아이텍(주) 채용 목표">2</div>
+              <div class="h-9 rounded-lg bg-blue-600 text-white text-[11px] font-bold flex items-center justify-center shadow-xs" title="굿모닝아이텍(주) 채용 목표">3</div>
+              <div class="h-9 rounded-lg bg-blue-600 text-white text-[11px] font-bold flex items-center justify-center shadow-xs" title="굿모닝아이텍(주) 채용 목표">4</div>
+              <div class="h-9 rounded-lg bg-blue-600 text-white text-[11px] font-bold flex items-center justify-center shadow-xs" title="굿모닝아이텍(주) 채용 목표">5</div>
+              <div class="h-9 rounded-lg bg-blue-600 text-white text-[11px] font-bold flex items-center justify-center shadow-xs" title="굿모닝아이텍(주) 채용 목표">6</div>
+              <div class="h-9 rounded-lg bg-blue-600 text-white text-[11px] font-bold flex items-center justify-center shadow-xs" title="굿모닝아이텍(주) 채용 목표">7</div>
+              <div class="h-9 rounded-lg bg-blue-600 text-white text-[11px] font-bold flex items-center justify-center shadow-xs" title="굿모닝아이텍(주) 채용 목표">8</div>
+              <div class="h-9 rounded-lg bg-blue-600 text-white text-[11px] font-bold flex items-center justify-center shadow-xs" title="굿모닝아이텍(주) 채용 목표">9</div>
+              <div class="h-9 rounded-lg bg-blue-600 text-white text-[11px] font-bold flex items-center justify-center shadow-xs" title="굿모닝아이텍(주) 채용 목표">10</div>
+              <!-- 11~15: 유관기업 채용연계 확정 구간 -->
+              <div class="h-9 rounded-lg bg-emerald-500 text-white text-[11px] font-bold flex items-center justify-center shadow-xs" title="유관기업 채용연계">11</div>
+              <div class="h-9 rounded-lg bg-emerald-500 text-white text-[11px] font-bold flex items-center justify-center shadow-xs" title="유관기업 채용연계">12</div>
+              <div class="h-9 rounded-lg bg-emerald-500 text-white text-[11px] font-bold flex items-center justify-center shadow-xs" title="유관기업 채용연계">13</div>
+              <div class="h-9 rounded-lg bg-emerald-500 text-white text-[11px] font-bold flex items-center justify-center shadow-xs" title="유관기업 채용연계">14</div>
+              <div class="h-9 rounded-lg bg-emerald-500 text-white text-[11px] font-bold flex items-center justify-center shadow-xs" title="유관기업 채용연계">15</div>
+              <!-- 16~19: 점선 변동 구간 -->
+              <div class="h-9 rounded-lg bg-emerald-100 border-2 border-dashed border-emerald-500 text-emerald-800 text-[11px] font-bold flex items-center justify-center" title="유관기업 채용 규모에 따라 일반기업 취업지원으로 배정">16</div>
+              <div class="h-9 rounded-lg bg-emerald-100 border-2 border-dashed border-emerald-500 text-emerald-800 text-[11px] font-bold flex items-center justify-center" title="유관기업 채용 규모에 따라 일반기업 취업지원으로 배정">17</div>
+              <div class="h-9 rounded-lg bg-emerald-100 border-2 border-dashed border-emerald-500 text-emerald-800 text-[11px] font-bold flex items-center justify-center" title="유관기업 채용 규모에 따라 일반기업 취업지원으로 배정">18</div>
+              <div class="h-9 rounded-lg bg-emerald-100 border-2 border-dashed border-emerald-500 text-emerald-800 text-[11px] font-bold flex items-center justify-center" title="유관기업 채용 규모에 따라 일반기업 취업지원으로 배정">19</div>
+              <!-- 20: 일반기업 취업지원 -->
+              <div class="h-9 rounded-lg bg-slate-200 border-2 border-dashed border-slate-400 text-slate-700 text-[11px] font-bold flex items-center justify-center" title="일반기업 취업지원">20</div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-3">
+              <div class="flex items-center justify-between p-4 rounded-2xl bg-blue-50/80 border border-blue-200/80">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-3.5 h-3.5 rounded-sm bg-blue-600 shrink-0"></span>
+                  <span class="text-sm font-bold text-slate-800">굿모닝아이텍(주) 채용 목표</span>
+                </div>
+                <span class="text-base font-extrabold text-blue-700 tabular-nums">10명</span>
+              </div>
+
+              <div class="flex items-center justify-between p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200/80">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-3.5 h-3.5 rounded-sm bg-emerald-500 shrink-0"></span>
+                  <span class="text-sm font-bold text-slate-800">유관기업 채용연계</span>
+                </div>
+                <span class="text-base font-extrabold text-emerald-700 tabular-nums">5~9명</span>
+              </div>
+
+              <div class="flex items-center justify-between p-4 rounded-2xl bg-slate-50 border border-dashed border-slate-300">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-3.5 h-3.5 rounded-sm bg-slate-300 border border-dashed border-slate-500 shrink-0"></span>
+                  <span class="text-sm font-bold text-slate-800">일반기업 취업지원</span>
+                </div>
+                <span class="text-base font-extrabold text-slate-700 tabular-nums">1~5명</span>
+              </div>
+            </div>
+            <p class="text-xs text-slate-500 font-medium">※ 점선은 유관기업 채용 규모에 따라 일반기업 취업지원으로 배정되는 자리입니다.</p>
+          </div>
+        </div>
+
+        <!-- 4대 핵심 교육 KPI Bento Grid -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          <div class="bg-white/95 border border-blue-100 rounded-3xl p-6 shadow-sm bento-card reveal text-center">
+            <p class="text-2xl sm:text-3xl font-extrabold text-blue-600 tabular-nums mb-1">320H</p>
+            <p class="text-sm font-bold text-slate-700">현업 사례 기반 프로젝트</p>
+          </div>
+          <div class="bg-white/95 border border-blue-100 rounded-3xl p-6 shadow-sm bento-card reveal text-center">
+            <p class="text-2xl sm:text-3xl font-extrabold text-indigo-600 tabular-nums mb-1">33.2%</p>
+            <p class="text-sm font-bold text-slate-700">전체 시간 중 프로젝트 비율</p>
+          </div>
+          <div class="bg-white/95 border border-blue-100 rounded-3xl p-6 shadow-sm bento-card reveal text-center">
+            <p class="text-2xl sm:text-3xl font-extrabold text-emerald-600 tabular-nums mb-1">754H</p>
+            <p class="text-sm font-bold text-slate-700">실습 시간 (이론 211H)</p>
+          </div>
+          <div class="bg-white/95 border border-blue-100 rounded-3xl p-6 shadow-sm bento-card reveal text-center">
+            <p class="text-2xl sm:text-3xl font-extrabold text-sky-600 mb-1">주 1회</p>
+            <p class="text-sm font-bold text-slate-700">현직 엔지니어 멘토링</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01. 교육만 하는 과정이 아니라 채용을 위해 운영하는 과정 -->
+    <section id="why" class="py-16 sm:py-24 bg-gradient-to-br from-sky-50 via-blue-50/70 to-emerald-50/80 border-b border-blue-100/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+          <span class="inline-block text-xs font-extrabold tracking-widest text-blue-600 uppercase mb-2">SECTION 01</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3" style="text-wrap: balance;">
+            교육만 하는 과정이 아니라<br class="sm:hidden" /> 채용을 위해 운영하는 과정
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base font-medium">
+            수백 명 단위로 모집하는 일반 양성과정과 달리, 선도기업의 채용 규모에 맞춰 정원을 설정했습니다.
+          </p>
+        </div>
+
+        <!-- 비교 테이블 카드 -->
+        <div class="bg-white/95 border border-blue-100 rounded-3xl shadow-sm overflow-hidden mb-10 reveal">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200/80 bg-slate-50/80">
+                  <th class="py-4 px-5 sm:px-7 text-xs sm:text-sm font-extrabold text-slate-500 w-1/4">구분</th>
+                  <th class="py-4 px-5 sm:px-7 text-xs sm:text-sm font-extrabold text-slate-500 w-[35%]">일반 대규모 양성과정</th>
+                  <th class="py-4 px-5 sm:px-7 text-xs sm:text-sm font-extrabold text-blue-700 bg-blue-50/70 w-[40%]">Solution Engineer Academy</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-sm sm:text-base">
+                <tr>
+                  <td class="py-4 px-5 sm:px-7 font-bold text-slate-800">모집 규모</td>
+                  <td class="py-4 px-5 sm:px-7 text-slate-500">기수·연간 수백 명 단위</td>
+                  <td class="py-4 px-5 sm:px-7 font-extrabold text-blue-700 bg-blue-50/40">기수당 20명 · 연 2회</td>
+                </tr>
+                <tr>
+                  <td class="py-4 px-5 sm:px-7 font-bold text-slate-800">정원 산정 근거</td>
+                  <td class="py-4 px-5 sm:px-7 text-slate-500">교육 수요 중심</td>
+                  <td class="py-4 px-5 sm:px-7 font-extrabold text-slate-900 bg-blue-50/40">굿모닝아이텍 연간 채용계획 20명 + 유관기업 채용수요 5~9명</td>
+                </tr>
+                <tr>
+                  <td class="py-4 px-5 sm:px-7 font-bold text-slate-800">교강사</td>
+                  <td class="py-4 px-5 sm:px-7 text-slate-500">전문강사 중심</td>
+                  <td class="py-4 px-5 sm:px-7 font-extrabold text-slate-900 bg-blue-50/40">한국정보교육원 강사 + 굿모닝아이텍 현직 솔루션 엔지니어</td>
+                </tr>
+                <tr>
+                  <td class="py-4 px-5 sm:px-7 font-bold text-slate-800">수료 후</td>
+                  <td class="py-4 px-5 sm:px-7 text-slate-500">개별 구직활동</td>
+                  <td class="py-4 px-5 sm:px-7 font-extrabold text-emerald-700 bg-blue-50/40">선도기업 HR 인력풀 등록 · 채용전형 연계</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- A / B / C 3대 핵심 강점 가로형 박스 3줄 -->
+        <div class="flex flex-col gap-5">
+          <!-- A -->
+          <div class="bg-white/95 border border-blue-100/90 rounded-3xl p-6 sm:p-8 shadow-sm bento-card reveal flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="flex flex-col sm:flex-row sm:items-start gap-4 lg:w-3/5">
+              <div class="w-11 h-11 rounded-2xl bg-blue-600 text-white font-extrabold text-base flex items-center justify-center shrink-0 shadow-md shadow-blue-500/20">A</div>
+              <div>
+                <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mb-2 leading-snug">현직 솔루션 엔지니어의 강의와 프로젝트 지도</h3>
+                <p class="text-slate-600 text-sm leading-relaxed">
+                  굿모닝아이텍(주) 클라우드 인프라 부서 현직자가 주강사·보조강사로 참여하고, 3년 이상 경력의 핵심인력이 팀별 멘토를 맡습니다.
+                </p>
+              </div>
+            </div>
+            <ul class="space-y-2 lg:w-2/5 lg:pl-6 lg:border-l lg:border-slate-100 text-sm font-semibold text-slate-700 shrink-0">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-blue-600 shrink-0"></i><span>주 1회 현직자 멘토링</span></li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-blue-600 shrink-0"></i><span>질의 후 24시간 내 답변 체계</span></li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-blue-600 shrink-0"></i><span>실제 고객사 구축 사례 기반 과제</span></li>
+            </ul>
+          </div>
+
+          <!-- B -->
+          <div class="bg-white/95 border border-indigo-100/90 rounded-3xl p-6 sm:p-8 shadow-sm bento-card reveal flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="flex flex-col sm:flex-row sm:items-start gap-4 lg:w-3/5">
+              <div class="w-11 h-11 rounded-2xl bg-indigo-600 text-white font-extrabold text-base flex items-center justify-center shrink-0 shadow-md shadow-indigo-500/20">B</div>
+              <div>
+                <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mb-2 leading-snug">HRD 임원진의 면접 코칭과 기업 요구사항 지도</h3>
+                <p class="text-slate-600 text-sm leading-relaxed">
+                  기업에서 다년간 인재 채용·육성을 담당한 임원진이 선도기업이 신입 엔지니어에게 요구하는 기준을 직접 안내합니다.
+                </p>
+              </div>
+            </div>
+            <ul class="space-y-2 lg:w-2/5 lg:pl-6 lg:border-l lg:border-slate-100 text-sm font-semibold text-slate-700 shrink-0">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-indigo-600 shrink-0"></i><span>인성면접·모의면접·기술발표 대비</span></li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-indigo-600 shrink-0"></i><span>이력서·포트폴리오 첨삭</span></li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-indigo-600 shrink-0"></i><span>전문 잡 컨설턴트 1:1 상담</span></li>
+            </ul>
+          </div>
+
+          <!-- C -->
+          <div class="bg-white/95 border border-emerald-100/90 rounded-3xl p-6 sm:p-8 shadow-sm bento-card reveal flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="flex flex-col sm:flex-row sm:items-start gap-4 lg:w-3/5">
+              <div class="w-11 h-11 rounded-2xl bg-emerald-600 text-white font-extrabold text-base flex items-center justify-center shrink-0 shadow-md shadow-emerald-500/20">C</div>
+              <div>
+                <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mb-2 leading-snug">가상화 기업에 국한되지 않는 직무 범위</h3>
+                <p class="text-slate-600 text-sm leading-relaxed">
+                  서버·네트워크·OS 기초부터 vSphere·vSAN, Kubernetes, AWS, 백업·DR까지 다루므로 시스템 엔지니어·클라우드 인프라 직무로도 진출할 수 있습니다.
+                </p>
+              </div>
+            </div>
+            <ul class="space-y-2 lg:w-2/5 lg:pl-6 lg:border-l lg:border-slate-100 text-sm font-semibold text-slate-700 shrink-0">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i><span>온프레미스 + 프라이빗 + 퍼블릭 클라우드</span></li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i><span>구축·운영·장애분석·자동화</span></li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i><span>기술문서 작성과 발표 역량</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. 수료 이후 채용연계 -->
+    <section id="career" class="py-16 sm:py-24 bg-gradient-to-b from-[#f3f6ff] via-[#eef3ff] to-[#e9f1ff] border-b border-blue-100/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+          <span class="inline-block text-xs font-extrabold tracking-widest text-blue-600 uppercase mb-2">SECTION 02</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3" style="text-wrap: balance;">
+            수료 이후 채용연계
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base font-medium leading-relaxed">
+            기수 20명 전원의 취업을 목표로 합니다.<br />
+            수료생 전원을 굿모닝아이텍(주) 채용 검토 인력풀에 등록하고,<br />
+            그 외 수료생은 유관기업과 일반기업 취업까지 지원합니다.
+          </p>
+        </div>
+
+        <!-- 4단계 채용연계 프로세스 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+          <div class="bg-white/95 border border-blue-100 rounded-3xl p-6 shadow-sm bento-card reveal">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-blue-600 text-white font-extrabold text-sm mb-4">1</span>
+            <h3 class="text-lg font-extrabold text-slate-900 mb-2">프로젝트 평가</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">굿모닝아이텍(주) 부서장 중심 심사위원이 최종발표 평가. 차수별 상위 30% 우수자 포상</p>
+          </div>
+          <div class="bg-white/95 border border-blue-100 rounded-3xl p-6 shadow-sm bento-card reveal">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-indigo-600 text-white font-extrabold text-sm mb-4">2</span>
+            <h3 class="text-lg font-extrabold text-slate-900 mb-2">HR 인력풀 등록</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">수료생 전원 등록. 멘토링·중간점검 기록을 바탕으로 현직자 추천사 사전 작성</p>
+          </div>
+          <div class="bg-white/95 border border-blue-100 rounded-3xl p-6 shadow-sm bento-card reveal">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-emerald-600 text-white font-extrabold text-sm mb-4">3</span>
+            <h3 class="text-lg font-extrabold text-slate-900 mb-2">채용전형 연계</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">굿모닝아이텍(주) 및 참여기업 채용 시 서류전형 면제</p>
+          </div>
+          <div class="bg-white/95 border border-blue-100 rounded-3xl p-6 shadow-sm bento-card reveal">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-sky-600 text-white font-extrabold text-sm mb-4">4</span>
+            <h3 class="text-lg font-extrabold text-slate-900 mb-2">입사 및 사후관리</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">수료 후 취업상담·채용정보 제공, 취업자 고용유지 확인</p>
+          </div>
+        </div>
+
+        <!-- 채용 목표 & 수료 발급 서류 3컬럼 카드 -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="bg-gradient-to-br from-blue-600 to-indigo-700 text-white rounded-3xl p-7 shadow-md bento-card reveal">
+            <p class="text-xs font-bold text-blue-100 mb-1">굿모닝아이텍(주) 채용 목표</p>
+            <p class="text-2xl sm:text-3xl font-extrabold tabular-nums mb-2">20명 / 연간</p>
+            <p class="text-sm text-blue-100 leading-relaxed">상반기 10명 · 하반기 10명 (연간 훈련인원 40명의 50%)</p>
+          </div>
+
+          <div class="bg-white/95 border border-emerald-200 rounded-3xl p-7 shadow-sm bento-card reveal">
+            <p class="text-xs font-bold text-emerald-600 mb-1">유관기업 추가 채용수요</p>
+            <p class="text-2xl sm:text-3xl font-extrabold text-slate-900 tabular-nums mb-2">5~9명</p>
+            <p class="text-sm text-slate-600 leading-relaxed">가상화 인프라 분야 유관기업 채용연계. 그 외 수료생은 일반기업 취업지원</p>
+          </div>
+
+          <div class="bg-white/95 border border-blue-100 rounded-3xl p-7 shadow-sm bento-card reveal">
+            <p class="text-xs font-bold text-blue-600 mb-3">수료 시 발급</p>
+            <ul class="space-y-2 text-sm font-bold text-slate-800">
+              <li class="flex items-center gap-2"><i data-lucide="award" class="w-4 h-4 text-blue-600 shrink-0"></i><span>선도기업 명의 수료증</span></li>
+              <li class="flex items-center gap-2"><i data-lucide="award" class="w-4 h-4 text-indigo-600 shrink-0"></i><span>우수 훈련생 인증서 (회장 명의)</span></li>
+              <li class="flex items-center gap-2"><i data-lucide="award" class="w-4 h-4 text-emerald-600 shrink-0"></i><span>프로젝트 우수팀 상장</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. 965시간 커리큘럼 -->
+    <section id="curriculum" class="py-16 sm:py-24 bg-gradient-to-br from-emerald-50/70 via-sky-50/80 to-blue-50/80 border-b border-blue-100/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-3xl mx-auto mb-10 reveal">
+          <span class="inline-block text-xs font-extrabold tracking-widest text-blue-600 uppercase mb-2">SECTION 03</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3" style="text-wrap: balance;">
+            965시간 커리큘럼
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base font-medium">
+            네트워크·서버 기초에서 시작해 vSphere·vSAN 핵심 운영, 컨테이너·AWS 확장, 백업·DR 순으로 쌓아 올리는 Bottom-up 구성입니다.
+          </p>
+        </div>
+
+        <!-- 전체 965H 시간 배분 바 -->
+        <div class="bg-white/95 border border-blue-100 rounded-3xl p-6 sm:p-8 shadow-sm mb-8 reveal">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="text-sm font-extrabold text-slate-800">총 965시간 훈련 구성</span>
+            <div class="flex flex-wrap items-center gap-4 text-xs sm:text-sm font-bold">
+              <span class="flex items-center gap-1.5 text-blue-700"><span class="w-3 h-3 rounded-full bg-blue-600"></span>정규교과 620H</span>
+              <span class="flex items-center gap-1.5 text-emerald-700"><span class="w-3 h-3 rounded-full bg-emerald-500"></span>프로젝트 320H</span>
+              <span class="flex items-center gap-1.5 text-amber-700"><span class="w-3 h-3 rounded-full bg-amber-400"></span>기업방문·재량교과 25H</span>
+            </div>
+          </div>
+          <div class="w-full h-4 rounded-full overflow-hidden flex bg-slate-100">
+            <div class="bg-blue-600 h-full" style="width: 64.25%" title="정규교과 620H"></div>
+            <div class="bg-emerald-500 h-full" style="width: 33.16%" title="프로젝트 320H"></div>
+            <div class="bg-amber-400 h-full" style="width: 2.59%" title="기업방문·재량교과 25H"></div>
+          </div>
+        </div>
+
+        <!-- 1~6월차 월별 로드맵 (클릭 시 상세 전환) -->
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 mb-6 reveal" id="month-tabs">
+          <button type="button" onclick="selectMonth(1)" data-month="1" class="month-card text-left p-4 rounded-2xl border-2 border-blue-600 bg-white shadow-sm transition-all">
+            <span class="text-xs font-extrabold text-blue-600 block mb-1">1월차</span>
+            <p class="text-sm font-extrabold text-slate-900 leading-snug">네트워크·서버 기초와 서비스 구성</p>
+          </button>
+          <button type="button" onclick="selectMonth(2)" data-month="2" class="month-card text-left p-4 rounded-2xl border border-blue-100 bg-white/80 hover:bg-white transition-all">
+            <span class="text-xs font-extrabold text-slate-400 block mb-1">2월차</span>
+            <p class="text-sm font-extrabold text-slate-800 leading-snug">컨테이너와 Active Directory</p>
+          </button>
+          <button type="button" onclick="selectMonth(3)" data-month="3" class="month-card text-left p-4 rounded-2xl border border-blue-100 bg-white/80 hover:bg-white transition-all">
+            <span class="text-xs font-extrabold text-slate-400 block mb-1">3월차</span>
+            <p class="text-sm font-extrabold text-slate-800 leading-snug">1차 프로젝트</p>
+          </button>
+          <button type="button" onclick="selectMonth(4)" data-month="4" class="month-card text-left p-4 rounded-2xl border border-blue-100 bg-white/80 hover:bg-white transition-all">
+            <span class="text-xs font-extrabold text-slate-400 block mb-1">4월차</span>
+            <p class="text-sm font-extrabold text-slate-800 leading-snug">vSphere · vSAN 프라이빗 클라우드 집중</p>
+          </button>
+          <button type="button" onclick="selectMonth(5)" data-month="5" class="month-card text-left p-4 rounded-2xl border border-blue-100 bg-white/80 hover:bg-white transition-all">
+            <span class="text-xs font-extrabold text-slate-400 block mb-1">5월차</span>
+            <p class="text-sm font-extrabold text-slate-800 leading-snug">Kubernetes · AWS · 백업, 2차 프로젝트 착수</p>
+          </button>
+          <button type="button" onclick="selectMonth(6)" data-month="6" class="month-card text-left p-4 rounded-2xl border border-blue-100 bg-white/80 hover:bg-white transition-all">
+            <span class="text-xs font-extrabold text-slate-400 block mb-1">6월차</span>
+            <p class="text-sm font-extrabold text-slate-800 leading-snug">2차 프로젝트</p>
+          </button>
+        </div>
+
+        <!-- 선택된 월차 상세 패널 -->
+        <div id="month-detail-panel" class="bg-white/95 border border-blue-200 rounded-3xl p-6 sm:p-7 shadow-sm mb-10 reveal">
+          <!-- JS로 렌더링 -->
+        </div>
+
+        <!-- 교과목 상세 리스트 (최대 150H 비례 막대 + 상세 펼침) -->
+        <div class="bg-white/95 border border-blue-100 rounded-3xl p-7 sm:p-9 shadow-sm reveal">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-5 mb-6 border-b border-slate-100">
+            <div>
+              <h3 class="text-xl font-extrabold text-slate-900">교과목 상세</h3>
+              <p class="text-xs sm:text-sm text-slate-500 mt-1">각 교과목을 클릭하면 상세 학습 내용을 확인할 수 있습니다.</p>
+            </div>
+            <div class="flex items-center gap-3 text-xs font-bold text-slate-500">
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-blue-300"></span>이론</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-blue-600"></span>실기 · 막대 길이는 교과 시간 비례 (최대 150H)</span>
+            </div>
+          </div>
+
+          <div id="subject-accordion" class="space-y-3">
+            <!-- JS로 렌더링 -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. 실제 구축 사례를 축소한 320시간 프로젝트 -->
+    <section id="projects" class="py-16 sm:py-24 bg-gradient-to-b from-[#eef3ff] to-[#f4f7ff] border-b border-blue-100/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-3xl mx-auto mb-10 reveal">
+          <span class="inline-block text-xs font-extrabold tracking-widest text-blue-600 uppercase mb-2">SECTION 04</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3" style="text-wrap: balance;">
+            실제 구축 사례를 축소한 320시간 프로젝트
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base font-medium leading-relaxed">
+            1차는 공통 기반 통합 실습, 2차는 4개 팀이 서로 다른 운영 시나리오를 수행합니다.<br />
+            결과물과 함께 문제정의·해결과정·기술문서를 평가합니다.
+          </p>
+        </div>
+
+        <!-- 프로젝트 트랙 선택 탭 -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-8 reveal" id="project-tabs">
+          <button type="button" onclick="selectProject('p1')" data-proj="p1" class="proj-tab p-4 rounded-2xl border-2 border-blue-600 bg-white text-left shadow-sm transition-all">
+            <span class="text-lg sm:text-xl font-extrabold text-blue-600 tabular-nums block">120H</span>
+            <span class="text-xs sm:text-sm font-bold text-slate-900">1차 공통</span>
+          </button>
+          <button type="button" onclick="selectProject('p2_hybrid')" data-proj="p2_hybrid" class="proj-tab p-4 rounded-2xl border border-blue-100 bg-white/85 hover:bg-white text-left transition-all">
+            <span class="text-lg sm:text-xl font-extrabold text-slate-800 tabular-nums block">200H</span>
+            <span class="text-xs sm:text-sm font-bold text-slate-600">2차 · 하이브리드</span>
+          </button>
+          <button type="button" onclick="selectProject('p2_ha')" data-proj="p2_ha" class="proj-tab p-4 rounded-2xl border border-blue-100 bg-white/85 hover:bg-white text-left transition-all">
+            <span class="text-lg sm:text-xl font-extrabold text-slate-800 tabular-nums block">200H</span>
+            <span class="text-xs sm:text-sm font-bold text-slate-600">2차 · 고가용성</span>
+          </button>
+          <button type="button" onclick="selectProject('p2_auto')" data-proj="p2_auto" class="proj-tab p-4 rounded-2xl border border-blue-100 bg-white/85 hover:bg-white text-left transition-all">
+            <span class="text-lg sm:text-xl font-extrabold text-slate-800 tabular-nums block">200H</span>
+            <span class="text-xs sm:text-sm font-bold text-slate-600">2차 · 자동화</span>
+          </button>
+          <button type="button" onclick="selectProject('p2_bcdr')" data-proj="p2_bcdr" class="proj-tab p-4 rounded-2xl border border-blue-100 bg-white/85 hover:bg-white text-left transition-all">
+            <span class="text-lg sm:text-xl font-extrabold text-slate-800 tabular-nums block">200H</span>
+            <span class="text-xs sm:text-sm font-bold text-slate-600">2차 · BC/DR</span>
+          </button>
+        </div>
+
+        <!-- 선택된 프로젝트 상세 뷰 -->
+        <div id="project-detail-box" class="bg-white/95 border border-blue-100 rounded-3xl p-7 sm:p-9 shadow-sm mb-8 reveal">
+          <!-- JS로 렌더링 -->
+        </div>
+
+        <!-- 프로젝트 평가 일정 & 비중 카드 -->
+        <div class="bg-white/95 border border-blue-100 rounded-3xl p-7 sm:p-8 shadow-sm reveal">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-7">
+              <p class="text-xs font-extrabold text-blue-600 uppercase mb-3">EVALUATION SCHEDULE</p>
+              <div class="grid grid-cols-3 gap-3">
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                  <span class="text-xs font-bold text-blue-600 block mb-1">STEP 1</span>
+                  <p class="text-sm sm:text-base font-extrabold text-slate-900">사전 기획 보고</p>
+                  <p class="text-xs text-slate-500 mt-1">착수 후 10% 이내</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                  <span class="text-xs font-bold text-indigo-600 block mb-1">STEP 2</span>
+                  <p class="text-sm sm:text-base font-extrabold text-slate-900">중간점검</p>
+                  <p class="text-xs text-slate-500 mt-1">수행 50% 내외</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                  <span class="text-xs font-bold text-emerald-600 block mb-1">STEP 3</span>
+                  <p class="text-sm sm:text-base font-extrabold text-slate-900">최종발표</p>
+                  <p class="text-xs text-slate-500 mt-1">종료 전</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 lg:border-l lg:border-slate-100 lg:pl-6">
+              <p class="text-xs font-extrabold text-indigo-600 uppercase mb-2">EVALUATION WEIGHT</p>
+              <div class="flex items-center gap-3 mb-3">
+                <span class="px-3.5 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 font-extrabold text-sm">중간 30%</span>
+                <span class="px-3.5 py-1.5 rounded-xl bg-blue-600 text-white font-extrabold text-sm">최종 70%</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                <strong class="text-slate-800">평가항목:</strong> 기술구현 · 실무 적용성 · 문제해결 과정 · 협업 및 문서화 · 발표 및 질의응답
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. 굿모닝아이텍(주)와 한국정보교육원이 함께 가르칩니다 -->
+    <section id="partners" class="py-16 sm:py-24 bg-gradient-to-br from-sky-50 via-blue-50/70 to-emerald-50/80 border-b border-blue-100/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+          <span class="inline-block text-xs font-extrabold tracking-widest text-blue-600 uppercase mb-2">SECTION 05</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3" style="text-wrap: balance;">
+            굿모닝아이텍(주)와 한국정보교육원이<br class="sm:hidden" /> 함께 가르칩니다
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base font-medium">
+            기업은 현장 기술과 채용을, 훈련기관은 강의·실습 인프라와 훈련생 관리를 맡아 한 과정을 공동으로 운영합니다.
+          </p>
+        </div>
+
+        <!-- 공동 운영 역할 분담 카드 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+          <div class="bg-white/95 border border-blue-200/80 rounded-3xl p-7 sm:p-8 shadow-sm bento-card reveal">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">굿모닝아이텍(주)</h3>
+              <span class="px-3 py-1 rounded-full bg-blue-600 text-white text-xs font-extrabold">선도기업</span>
+            </div>
+            <ul class="space-y-3 text-sm sm:text-base font-semibold text-slate-700">
+              <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-blue-600 shrink-0"></i><span>현업 직무분석 기반 과정 설계</span></li>
+              <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-blue-600 shrink-0"></i><span>현직 솔루션 엔지니어 강의·프로젝트 멘토링</span></li>
+              <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-blue-600 shrink-0"></i><span>실제 구축 사례 기반 프로젝트 과제</span></li>
+              <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-blue-600 shrink-0"></i><span>HR 인력풀 등록과 채용전형 연계</span></li>
+            </ul>
+          </div>
+
+          <div class="bg-white/95 border border-emerald-200/80 rounded-3xl p-7 sm:p-8 shadow-sm bento-card reveal">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">한국정보교육원</h3>
+              <span class="px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-extrabold">파트너기관</span>
+            </div>
+            <ul class="space-y-3 text-sm sm:text-base font-semibold text-slate-700">
+              <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0"></i><span>클라우드·인프라 전문 주강사 투입</span></li>
+              <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0"></i><span>실장비 실습실·프로젝트룸 운영</span></li>
+              <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0"></i><span>LMS·출결·상담 등 훈련생 관리</span></li>
+              <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0"></i><span>K-디지털 트레이닝 운영 경험</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 한국정보교육원 BHA 인증 및 KDT 실적 -->
+        <div class="bg-white/95 border border-blue-100 rounded-3xl p-7 sm:p-9 shadow-sm mb-10 reveal">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-extrabold">
+              고용노동부 · 직업능력심사평가원 인증 BHA 훈련기관 (2023.01~2027.12)
+            </span>
+            <span class="px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-extrabold">
+              우수훈련기관 인증
+            </span>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-2">클라우드 분야 취업 성과를 검증받은 한국정보교육원</h3>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
+            1998년 개원 이후 IT 직업훈련을 이어 왔고, 2021년 K-디지털 트레이닝 시행 첫해부터 클라우드·생성형AI·개발 과정을 운영하고 있습니다. 2020년부터 KT·NHN Cloud 등 상용 클라우드 환경으로 실습합니다.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-3">
+            <div class="p-5 rounded-2xl bg-blue-50/70 border border-blue-100 text-center">
+              <p class="text-2xl sm:text-3xl font-extrabold text-blue-600 tabular-nums mb-1">82.8%</p>
+              <p class="text-sm font-bold text-slate-700">K-디지털 트레이닝 평균 취업률</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-100 text-center">
+              <p class="text-2xl sm:text-3xl font-extrabold text-emerald-600 tabular-nums mb-1">90.6%</p>
+              <p class="text-sm font-bold text-slate-700">K-디지털 트레이닝 평균 수료율</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-indigo-50/70 border border-indigo-100 text-center">
+              <p class="text-2xl sm:text-3xl font-extrabold text-indigo-600 mb-1">BHA</p>
+              <p class="text-sm font-bold text-slate-700">베스트 훈련기관 · 우수훈련기관 인증</p>
+            </div>
+          </div>
+          <p class="text-xs text-slate-400">K-디지털 트레이닝 운영 실적(2021~2026) 기준 · 인증기간 2023.01~2027.12</p>
+        </div>
+
+        <!-- 교강사·멘토 4인 구성 -->
+        <div class="mb-10">
+          <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-5 reveal">교강사·멘토</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="bg-white/95 border border-blue-100 rounded-3xl p-6 shadow-sm bento-card reveal">
+              <span class="text-xs font-extrabold text-emerald-600 block mb-1">주강사 · 한국정보교육원</span>
+              <h4 class="text-base font-extrabold text-slate-900 mb-2">한국정보교육원 클라우드 강사</h4>
+              <p class="text-sm text-slate-600 leading-relaxed">네트워크·서버부터 vSphere·Kubernetes·AWS까지 정규교과와 프로젝트를 현직자 주강사와 함께 진행합니다.</p>
+            </div>
+            <div class="bg-white/95 border border-blue-100 rounded-3xl p-6 shadow-sm bento-card reveal">
+              <span class="text-xs font-extrabold text-blue-600 block mb-1">주강사 · 현직자</span>
+              <h4 class="text-base font-extrabold text-slate-900 mb-2">굿모닝아이텍(주)<br />클라우드 인프라 엔지니어</h4>
+              <p class="text-sm text-slate-600 leading-relaxed">현업 구축·운영 기준으로 강의하고, 실습과 프로젝트 결과물을 점검합니다.</p>
+            </div>
+            <div class="bg-white/95 border border-blue-100 rounded-3xl p-6 shadow-sm bento-card reveal">
+              <span class="text-xs font-extrabold text-indigo-600 block mb-1">보조강사 · 현직자</span>
+              <h4 class="text-base font-extrabold text-slate-900 mb-2">굿모닝아이텍(주)<br />클라우드 인프라 엔지니어</h4>
+              <p class="text-sm text-slate-600 leading-relaxed">프로젝트 기간 팀별 실무 코칭과 기술 피드백을 담당합니다.</p>
+            </div>
+            <div class="bg-white/95 border border-blue-100 rounded-3xl p-6 shadow-sm bento-card reveal">
+              <span class="text-xs font-extrabold text-sky-600 block mb-1">프로젝트 멘토</span>
+              <h4 class="text-base font-extrabold text-slate-900 mb-2">3년 이상 경력의 현직 핵심인력</h4>
+              <p class="text-sm text-slate-600 leading-relaxed">프로젝트 단계별 과업에 맞춰 담당 부서에서 참여해 중간·최종 결과물을 피드백합니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 실장비 기반 훈련 & 실습 환경 -->
+        <div class="bg-white/95 border border-blue-100 rounded-3xl p-7 sm:p-9 shadow-sm reveal">
+          <div class="mb-6">
+            <span class="text-xs font-extrabold text-blue-600 uppercase">REAL HARDWARE INFRASTRUCTURE</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1 mb-2">시뮬레이터가 아닌 실제 서버·네트워크 장비로 실습합니다</h3>
+            <p class="text-sm sm:text-base text-slate-600">현장에서 다루는 장비를 직접 설치·구성하고, 장애를 재현해 원인을 찾는 과정까지 실장비에서 수행합니다.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+              <p class="text-xs font-extrabold text-blue-600 mb-1">서버</p>
+              <p class="text-sm font-bold text-slate-800">물리 서버에 ESXi 설치, vCenter 구성</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+              <p class="text-xs font-extrabold text-indigo-600 mb-1">스토리지</p>
+              <p class="text-sm font-bold text-slate-800">vSAN 클러스터와 스토리지 정책 구성</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+              <p class="text-xs font-extrabold text-emerald-600 mb-1">네트워크</p>
+              <p class="text-sm font-bold text-slate-800">스위치 VLAN·라우팅, 분산스위치 구성</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+              <p class="text-xs font-extrabold text-sky-600 mb-1">운영</p>
+              <p class="text-sm font-bold text-slate-800">장애 시나리오 재현, 백업·Site B 복구</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm">
+            <div class="p-4 rounded-2xl bg-blue-50/50 border border-blue-100 flex items-start gap-3">
+              <i data-lucide="server" class="w-4 h-4 text-blue-600 shrink-0 mt-0.5"></i>
+              <div><strong class="text-slate-900">실습 장비:</strong> <span class="text-slate-600">훈련생 개인별 실습장비, 팀별 프로젝트 장비 지원</span></div>
+            </div>
+            <div class="p-4 rounded-2xl bg-blue-50/50 border border-blue-100 flex items-start gap-3">
+              <i data-lucide="key" class="w-4 h-4 text-blue-600 shrink-0 mt-0.5"></i>
+              <div><strong class="text-slate-900">라이선스:</strong> <span class="text-slate-600">VMware(Broadcom)·Veeam 파트너 자격 기반 NFR·평가판 라이선스</span></div>
+            </div>
+            <div class="p-4 rounded-2xl bg-blue-50/50 border border-blue-100 flex items-start gap-3">
+              <i data-lucide="cloud" class="w-4 h-4 text-blue-600 shrink-0 mt-0.5"></i>
+              <div><strong class="text-slate-900">클라우드:</strong> <span class="text-slate-600">AWS 실습 환경, 상용 클라우드 기반 하이브리드 실습</span></div>
+            </div>
+            <div class="p-4 rounded-2xl bg-blue-50/50 border border-blue-100 flex items-start gap-3">
+              <i data-lucide="monitor" class="w-4 h-4 text-blue-600 shrink-0 mt-0.5"></i>
+              <div><strong class="text-slate-900">학습 지원:</strong> <span class="text-slate-600">STEP LMS 라이브강의실, 1:1 질의 게시판, 강의 녹화본</span></div>
+            </div>
+            <div class="p-4 rounded-2xl bg-blue-50/50 border border-blue-100 flex items-start gap-3">
+              <i data-lucide="building-2" class="w-4 h-4 text-blue-600 shrink-0 mt-0.5"></i>
+              <div><strong class="text-slate-900">공간:</strong> <span class="text-slate-600">멘토링룸·프로젝트 미팅룸, 일과 후 야간 자율학습 개방</span></div>
+            </div>
+            <div class="p-4 rounded-2xl bg-blue-50/50 border border-blue-100 flex items-start gap-3">
+              <i data-lucide="map-pin" class="w-4 h-4 text-blue-600 shrink-0 mt-0.5"></i>
+              <div><strong class="text-slate-900">위치:</strong> <span class="text-slate-600">서울 관악구 봉천로 227 한국정보교육원 (당곡역 2번출구)</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. 지원 자격과 선발 절차 & 간단 적합도 확인 -->
+    <section id="eligibility" class="py-16 sm:py-24 bg-gradient-to-b from-[#f3f6ff] via-[#eef3ff] to-[#e9f1ff] border-b border-blue-100/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+          <span class="inline-block text-xs font-extrabold tracking-widest text-blue-600 uppercase mb-2">SECTION 06</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3" style="text-wrap: balance;">
+            지원 자격과 선발 절차
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base font-medium">
+            학습의지와 성장 가능성을 가장 중요하게 봅니다. 기준이 애매하다면 상담으로 지원 가능 여부를 먼저 확인하세요.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-10">
+          <!-- 지원 대상 / 우대 / 공통 -->
+          <div class="lg:col-span-7 bg-white/95 border border-blue-100 rounded-3xl p-7 sm:p-8 shadow-sm reveal space-y-6">
+            <div>
+              <h3 class="text-lg font-extrabold text-slate-900 mb-3 flex items-center gap-2">
+                <i data-lucide="user-check" class="w-5 h-5 text-blue-600"></i>
+                <span>지원 대상</span>
+              </h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-200/80">
+                  <p class="text-sm sm:text-base font-extrabold text-slate-900">전문학사·학사 졸업(예정)자 이상</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                  <p class="text-sm sm:text-base font-extrabold text-slate-900 mb-1">고등학교 졸업자</p>
+                  <p class="text-xs text-slate-600 leading-relaxed">IT 분야 실무 경력이 있으면 지원 가능 · 상담에서 경력 사항을 확인합니다</p>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="text-lg font-extrabold text-slate-900 mb-3 flex items-center gap-2">
+                <i data-lucide="sparkles" class="w-5 h-5 text-indigo-600"></i>
+                <span>우대 사항</span>
+              </h3>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3.5 py-2 rounded-xl bg-indigo-50 text-indigo-800 text-xs sm:text-sm font-bold">컴퓨터·이공계열 전공</span>
+                <span class="px-3.5 py-2 rounded-xl bg-indigo-50 text-indigo-800 text-xs sm:text-sm font-bold">서버·네트워크·클라우드 학습 경험</span>
+                <span class="px-3.5 py-2 rounded-xl bg-indigo-50 text-indigo-800 text-xs sm:text-sm font-bold">관련 자격 보유</span>
+                <span class="px-3.5 py-2 rounded-xl bg-indigo-50 text-indigo-800 text-xs sm:text-sm font-bold">IT 직무 경력</span>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200/80 space-y-1.5">
+              <p class="text-sm font-extrabold text-emerald-900">공통 요건: 국민내일배움카드 발급 가능자 (미보유 시 상담에서 발급 안내)</p>
+              <p class="text-xs sm:text-sm text-emerald-800">비전공자도 지원할 수 있으며, 선발 후 기초가 필요한 훈련생에게 사전학습 자료를 제공합니다.</p>
+            </div>
+          </div>
+
+          <!-- 인터랙티브 간단 적합도 확인 -->
+          <div class="lg:col-span-5 bg-white/95 border border-blue-200 rounded-3xl p-7 sm:p-8 shadow-sm reveal flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">간단 적합도 확인</h3>
+                <span class="text-[11px] font-bold text-slate-400">참고용 · 선발 결과 무관</span>
+              </div>
+
+              <div class="space-y-4 mt-4 text-sm">
+                <div>
+                  <p class="font-bold text-slate-700 mb-1.5">최종 학력 (졸업예정 포함)</p>
+                  <div class="grid grid-cols-2 gap-2">
+                    <button type="button" onclick="setFit('edu', 'college')" data-fit-group="edu" data-fit-val="college" class="fit-btn py-2.5 px-3 rounded-xl border border-slate-200 font-semibold text-slate-700 hover:bg-slate-50 transition">전문학사 이상</button>
+                    <button type="button" onclick="setFit('edu', 'high')" data-fit-group="edu" data-fit-val="high" class="fit-btn py-2.5 px-3 rounded-xl border border-slate-200 font-semibold text-slate-700 hover:bg-slate-50 transition">고등학교 졸업</button>
+                  </div>
+                </div>
+
+                <div>
+                  <p class="font-bold text-slate-700 mb-1.5">IT 분야 실무 경력</p>
+                  <div class="grid grid-cols-2 gap-2">
+                    <button type="button" onclick="setFit('exp', 'yes')" data-fit-group="exp" data-fit-val="yes" class="fit-btn py-2.5 px-3 rounded-xl border border-slate-200 font-semibold text-slate-700 hover:bg-slate-50 transition">있음</button>
+                    <button type="button" onclick="setFit('exp', 'no')" data-fit-group="exp" data-fit-val="no" class="fit-btn py-2.5 px-3 rounded-xl border border-slate-200 font-semibold text-slate-700 hover:bg-slate-50 transition">없음</button>
+                  </div>
+                </div>
+
+                <div>
+                  <p class="font-bold text-slate-700 mb-1.5">전공</p>
+                  <div class="grid grid-cols-2 gap-2">
+                    <button type="button" onclick="setFit('major', 'it')" data-fit-group="major" data-fit-val="it" class="fit-btn py-2.5 px-3 rounded-xl border border-slate-200 font-semibold text-slate-700 hover:bg-slate-50 transition">컴퓨터·이공계열</button>
+                    <button type="button" onclick="setFit('major', 'other')" data-fit-group="major" data-fit-val="other" class="fit-btn py-2.5 px-3 rounded-xl border border-slate-200 font-semibold text-slate-700 hover:bg-slate-50 transition">그 외 전공</button>
+                  </div>
+                </div>
+
+                <div>
+                  <p class="font-bold text-slate-700 mb-1.5">서버·네트워크·클라우드 학습 경험</p>
+                  <div class="grid grid-cols-2 gap-2">
+                    <button type="button" onclick="setFit('study', 'yes')" data-fit-group="study" data-fit-val="yes" class="fit-btn py-2.5 px-3 rounded-xl border border-slate-200 font-semibold text-slate-700 hover:bg-slate-50 transition">있음</button>
+                    <button type="button" onclick="setFit('study', 'no')" data-fit-group="study" data-fit-val="no" class="fit-btn py-2.5 px-3 rounded-xl border border-slate-200 font-semibold text-slate-700 hover:bg-slate-50 transition">없음</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="fit-result" class="mt-5 p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-semibold text-slate-500">
+              항목을 선택하면 결과가 표시됩니다.
+            </div>
+          </div>
+        </div>
+
+        <!-- 선발 절차 4단계 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="bg-white/95 border border-blue-100 rounded-3xl p-6 shadow-sm bento-card reveal">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-blue-600 text-white font-extrabold text-sm mb-4">1</span>
+            <h4 class="text-lg font-extrabold text-slate-900 mb-2">서류전형</h4>
+            <p class="text-sm text-slate-600 leading-relaxed">수강신청서와 사전상담 내용으로 지원 동기·관련 경험 확인</p>
+          </div>
+          <div class="bg-white/95 border border-blue-100 rounded-3xl p-6 shadow-sm bento-card reveal">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-indigo-600 text-white font-extrabold text-sm mb-4">2</span>
+            <h4 class="text-lg font-extrabold text-slate-900 mb-2">기초역량평가</h4>
+            <p class="text-sm text-slate-600 leading-relaxed">서버·네트워크·OS 기초 이해도와 학업계획 확인</p>
+          </div>
+          <div class="bg-white/95 border border-blue-100 rounded-3xl p-6 shadow-sm bento-card reveal">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-emerald-600 text-white font-extrabold text-sm mb-4">3</span>
+            <h4 class="text-lg font-extrabold text-slate-900 mb-2">면접전형</h4>
+            <p class="text-sm text-slate-600 leading-relaxed">학습의지·취업의지·성장 가능성 중심, 선도기업 현직자 면접관 참여</p>
+          </div>
+          <div class="bg-white/95 border border-blue-100 rounded-3xl p-6 shadow-sm bento-card reveal">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-sky-600 text-white font-extrabold text-sm mb-4">4</span>
+            <h4 class="text-lg font-extrabold text-slate-900 mb-2">최종 선발</h4>
+            <p class="text-sm text-slate-600 leading-relaxed">국민내일배움카드 참여 가능 여부 확인 후 등록</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07. 2027년 운영 일정 예정 -->
+    <section class="py-16 sm:py-24 bg-gradient-to-br from-sky-50 via-blue-50/70 to-emerald-50/80 border-b border-blue-100/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+          <span class="inline-block text-xs font-extrabold tracking-widest text-blue-600 uppercase mb-2">SECTION 07</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3" style="text-wrap: balance;">
+            2027년 운영 일정 예정
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base font-medium">
+            상반기 1기, 하반기 2기로 연 2회 운영할 예정입니다. 아래 일정은 예정이며, 확정 일정은 모집공고로 안내합니다.
+          </p>
+        </div>
+
+        <!-- 15개월 간트 타임라인 (26.11 ~ 28.01) -->
+        <div class="bg-white/95 border border-blue-100 rounded-3xl p-6 sm:p-8 shadow-sm mb-8 reveal overflow-x-auto">
+          <div class="min-w-[760px]">
+            <!-- 월 헤더 (15칸) -->
+            <div class="grid grid-cols-15 text-center text-[11px] font-bold text-slate-500 pb-3 border-b border-slate-100" style="grid-template-columns: repeat(15, minmax(0, 1fr));">
+              <div class="text-blue-600 font-extrabold">26.11월</div>
+              <div class="relative text-blue-700 font-extrabold">
+                12월
+                <span class="block text-[10px] text-rose-600 font-extrabold">● 오늘</span>
+              </div>
+              <div>27.1월</div>
+              <div>2월</div>
+              <div>3월</div>
+              <div>4월</div>
+              <div>5월</div>
+              <div>6월</div>
+              <div>7월</div>
+              <div>8월</div>
+              <div>9월</div>
+              <div>10월</div>
+              <div>11월</div>
+              <div>12월</div>
+              <div>28.1월</div>
+            </div>
+
+            <!-- 1기 타임라인 행 -->
+            <div class="mt-4 space-y-3">
+              <div class="grid items-center gap-1" style="grid-template-columns: repeat(15, minmax(0, 1fr));">
+                <div class="col-span-1"></div>
+                <div class="col-span-2 bg-amber-100 border border-amber-300 text-amber-900 text-[11px] font-extrabold py-2 px-2 rounded-xl text-center truncate">1기 모집·선발</div>
+                <div class="col-span-5 bg-blue-600 text-white text-[11px] font-extrabold py-2 px-2 rounded-xl text-center truncate">1기 교육 (2027.01 ~ 06)</div>
+                <div class="col-span-3 bg-emerald-100 border border-emerald-300 text-emerald-900 text-[11px] font-extrabold py-2 px-2 rounded-xl text-center truncate">1기 취업지원</div>
+                <div class="col-span-4"></div>
+              </div>
+
+              <!-- 2기 타임라인 행 -->
+              <div class="grid items-center gap-1" style="grid-template-columns: repeat(15, minmax(0, 1fr));">
+                <div class="col-span-7"></div>
+                <div class="col-span-2 bg-amber-100 border border-amber-300 text-amber-900 text-[11px] font-extrabold py-2 px-2 rounded-xl text-center truncate">2기 모집·선발</div>
+                <div class="col-span-5 bg-indigo-600 text-white text-[11px] font-extrabold py-2 px-2 rounded-xl text-center truncate">2기 교육 (2027.07 ~ 12)</div>
+                <div class="col-span-1 bg-emerald-100 border border-emerald-300 text-emerald-900 text-[11px] font-extrabold py-2 px-1 rounded-xl text-center truncate">취업지원</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1기 · 2기 모집 카드 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-white/95 border border-blue-200 rounded-3xl p-7 shadow-sm bento-card reveal">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-full bg-blue-600 text-white text-xs font-extrabold">1기 (상반기)</span>
+              <span class="text-xs font-bold text-blue-600">정원 20명</span>
+            </div>
+            <p class="text-xl sm:text-2xl font-extrabold text-slate-900 tabular-nums mb-2">2027.01 ~ 2027.06 예정</p>
+            <p class="text-sm text-slate-600 font-medium">모집·선발 2026.12 ~ 2027.01 · 정원 20명</p>
+          </div>
+
+          <div class="bg-white/95 border border-indigo-200 rounded-3xl p-7 shadow-sm bento-card reveal">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-full bg-indigo-600 text-white text-xs font-extrabold">2기 (하반기)</span>
+              <span class="text-xs font-bold text-indigo-600">정원 20명</span>
+            </div>
+            <p class="text-xl sm:text-2xl font-extrabold text-slate-900 tabular-nums mb-2">2027.07 ~ 2027.12 예정</p>
+            <p class="text-sm text-slate-600 font-medium">모집·선발 2027.06 ~ 2027.07 · 정원 20명</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08. 선도기업 굿모닝아이텍(주) & 거버넌스 -->
+    <section class="py-16 sm:py-24 bg-gradient-to-b from-[#f3f6ff] via-[#eef3ff] to-[#e9f1ff] border-b border-blue-100/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+          <span class="inline-block text-xs font-extrabold tracking-widest text-blue-600 uppercase mb-2">SECTION 08</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3" style="text-wrap: balance;">
+            선도기업 굿모닝아이텍(주)
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base font-medium leading-relaxed">
+            멀티 클라우드·가상화·정보보안·빅데이터·AI 분야 IT 인프라 전문기업.<br />
+            공공·금융·제조·유통·서비스 고객사에 토털 솔루션을 제공합니다.
+          </p>
+        </div>
+
+        <!-- 5대 기업 지표 -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 mb-6">
+          <div class="bg-white/95 border border-blue-100 rounded-3xl p-5 shadow-sm bento-card reveal text-center">
+            <p class="text-2xl font-extrabold text-blue-600 tabular-nums mb-1">2004</p>
+            <p class="text-xs sm:text-sm font-bold text-slate-700">설립</p>
+          </div>
+          <div class="bg-white/95 border border-blue-100 rounded-3xl p-5 shadow-sm bento-card reveal text-center">
+            <p class="text-2xl font-extrabold text-indigo-600 tabular-nums mb-1">1,300억 원</p>
+            <p class="text-xs sm:text-sm font-bold text-slate-700">매출 (2024 결산)</p>
+          </div>
+          <div class="bg-white/95 border border-blue-100 rounded-3xl p-5 shadow-sm bento-card reveal text-center">
+            <p class="text-2xl font-extrabold text-emerald-600 tabular-nums mb-1">311명</p>
+            <p class="text-xs sm:text-sm font-bold text-slate-700">임직원 (2025.12)</p>
+          </div>
+          <div class="bg-white/95 border border-blue-100 rounded-3xl p-5 shadow-sm bento-card reveal text-center">
+            <p class="text-2xl font-extrabold text-sky-600 tabular-nums mb-1">86%</p>
+            <p class="text-xs sm:text-sm font-bold text-slate-700">기술인력 비율 (268명)</p>
+          </div>
+          <div class="col-span-2 sm:col-span-1 bg-white/95 border border-blue-100 rounded-3xl p-5 shadow-sm bento-card reveal text-center">
+            <p class="text-2xl font-extrabold text-slate-900 tabular-nums mb-1">약 700개</p>
+            <p class="text-xs sm:text-sm font-bold text-slate-700">고객사</p>
+          </div>
+        </div>
+
+        <!-- 수상 및 공식 파트너십 배지 -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5 mb-10 reveal">
+          <span class="px-4 py-2 rounded-2xl bg-white border border-blue-200 text-xs sm:text-sm font-extrabold text-slate-800 shadow-xs">2021 일자리창출 정부포상 대통령표창</span>
+          <span class="px-4 py-2 rounded-2xl bg-white border border-blue-200 text-xs sm:text-sm font-extrabold text-blue-700 shadow-xs">VMware by Broadcom 파트너</span>
+          <span class="px-4 py-2 rounded-2xl bg-white border border-emerald-200 text-xs sm:text-sm font-extrabold text-emerald-700 shadow-xs">Veeam Platinum Partner</span>
+        </div>
+
+        <!-- 3자 운영 거버넌스 -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="bg-white/95 border border-blue-100 rounded-3xl p-6 shadow-sm bento-card reveal">
+            <span class="text-xs font-extrabold text-blue-600 block mb-1">선도기업</span>
+            <h3 class="text-lg font-extrabold text-slate-900 mb-2">굿모닝아이텍(주)</h3>
+            <p class="text-sm text-slate-600">과정 설계·운영·평가 총괄, 모집·선발, 채용연계</p>
+          </div>
+          <div class="bg-white/95 border border-blue-100 rounded-3xl p-6 shadow-sm bento-card reveal">
+            <span class="text-xs font-extrabold text-indigo-600 block mb-1">운영지원기관</span>
+            <h3 class="text-lg font-extrabold text-slate-900 mb-2">대한상공회의소</h3>
+            <p class="text-sm text-slate-600">모집 홍보, HRD-Net 행정, 취업특강·취업플랫폼</p>
+          </div>
+          <div class="bg-white/95 border border-blue-100 rounded-3xl p-6 shadow-sm bento-card reveal">
+            <span class="text-xs font-extrabold text-emerald-600 block mb-1">파트너기관</span>
+            <h3 class="text-lg font-extrabold text-slate-900 mb-2">한국정보교육원</h3>
+            <p class="text-sm text-slate-600">훈련시설·장비, LMS, 상담 및 안내데스크</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09. 자주 묻는 질문 (FAQ) -->
+    <section id="faq" class="py-16 sm:py-24 bg-gradient-to-br from-emerald-50/70 via-sky-50/80 to-blue-50/80 border-b border-blue-100/80">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-12 reveal">
+          <span class="inline-block text-xs font-extrabold tracking-widest text-blue-600 uppercase mb-2">SECTION 09</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">자주 묻는 질문</h2>
+        </div>
+
+        <div class="space-y-3 reveal" id="faq-list">
+          <!-- JS로 렌더링 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 하단 상담 신청 섹션 -->
+    <section id="apply" class="py-16 sm:py-24 bg-gradient-to-br from-blue-600 via-indigo-600 to-cyan-600 text-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col lg:flex-row gap-12 items-stretch">
+          <!-- 왼쪽 안내 영역 -->
+          <div class="lg:w-1/2 flex flex-col justify-center reveal">
+            <span class="inline-block text-xs font-extrabold tracking-widest text-blue-100 uppercase mb-3">
+              2027년 1기 모집 예정 · 기수당 20명 · 굿모닝아이텍(주) × 한국정보교육원
+            </span>
+            <h2 class="text-3xl sm:text-5xl font-extrabold mb-6 leading-tight text-white" style="text-wrap: balance;">
+              지원 전 상담으로<br />
+              자격 요건과 준비사항을<br />
+              확인하세요
+            </h2>
+            <p class="text-blue-100 mb-8 text-base sm:text-lg font-medium leading-relaxed">
+              국민내일배움카드 발급 안내부터 선발 전형, 채용연계 구조까지<br />
+              <span class="underline underline-offset-4 text-white font-bold">전담 매니저가 1:1로 친절히 안내해 드립니다.</span>
+            </p>
+
+            <div class="space-y-4">
+              <div class="bg-white/15 backdrop-blur-sm border border-white/25 rounded-2xl p-5 flex items-center gap-4">
+                <div class="w-11 h-11 bg-white rounded-xl flex items-center justify-center shrink-0 text-blue-600">
+                  <i data-lucide="calendar" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <p class="text-xs text-blue-100 font-semibold mb-0.5">훈련기간 · 모집정원</p>
+                  <p class="text-base sm:text-lg font-bold text-white tabular-nums">
+                    6개월 · 965시간 (기수당 20명 · 연 2회)
+                  </p>
+                </div>
+              </div>
+
+              <div class="bg-white/15 backdrop-blur-sm border border-white/25 rounded-2xl p-5 flex items-center gap-4">
+                <div class="w-11 h-11 bg-white rounded-xl flex items-center justify-center shrink-0 text-blue-600">
+                  <i data-lucide="map-pin" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <p class="text-xs text-blue-100 font-semibold mb-0.5">훈련장소 · 방식</p>
+                  <p class="text-base sm:text-lg font-bold text-white">신림선(당곡역) · 100% 집체 (09:00~18:00)</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 오른쪽 상담 신청 폼 -->
+          <div class="lg:w-1/2 w-full reveal">
+            <div class="bg-white rounded-3xl p-7 sm:p-9 shadow-2xl shadow-slate-900/20 text-slate-900 h-full">
+              <h3 class="text-2xl font-extrabold mb-6 text-slate-900">
+                수강 상담 신청
+              </h3>
+
+              <!-- 신청 완료 화면 -->
+              <div id="success-message" class="hidden text-center py-16">
+                <div class="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-6 text-emerald-600">
+                  <i data-lucide="check" class="w-10 h-10"></i>
+                </div>
+                <h4 class="text-2xl font-extrabold text-slate-900 mb-3">상담 신청이 완료되었습니다!</h4>
+                <p class="text-slate-600 font-medium mb-8">기재해주신 연락처로 담당자가 빠르게 안내해 드리겠습니다.</p>
+                <button
+                  type="button"
+                  onclick="resetConsultForm()"
+                  class="px-6 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition-colors"
+                >
+                  추가 문의하기
+                </button>
+              </div>
+
+              <!-- 폼 -->
+              <form id="consult-form" class="space-y-4">
+                <input type="hidden" name="_form_id" value="4b438c9e6800930ddc86ef7df001d346" />
+
+                <div>
+                  <label for="course" class="block text-sm font-bold text-slate-700 mb-1.5">과정명</label>
+                  <input
+                    id="course"
+                    type="text"
+                    name="course"
+                    value="가상화 기반 Solution Engineer Academy (굿모닝아이텍 × 한국정보교육원)"
+                    readonly
+                    class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-600 text-sm font-semibold focus:outline-none"
+                  />
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="name" class="block text-sm font-bold text-slate-700 mb-1.5">이름</label>
+                    <input
+                      id="name"
+                      type="text"
+                      name="name"
+                      placeholder="홍길동"
+                      required
+                      class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
+                    />
+                  </div>
+                  <div>
+                    <label for="birth_year" class="block text-sm font-bold text-slate-700 mb-1.5">생년</label>
+                    <input
+                      id="birth_year"
+                      type="text"
+                      name="birth_year"
+                      placeholder="예: 99년생"
+                      required
+                      class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="phone" class="block text-sm font-bold text-slate-700 mb-1.5">연락처</label>
+                  <input
+                    id="phone"
+                    type="tel"
+                    name="phone"
+                    placeholder="010-0000-0000"
+                    required
+                    class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
+                  />
+                </div>
+
+                <div>
+                  <label for="message" class="block text-sm font-bold text-slate-700 mb-1.5">문의내용</label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    rows="3"
+                    placeholder="지원 자격, 전공 여부, 국민내일배움카드 등 궁금하신 점을 자유롭게 적어주세요."
+                    class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition resize-none"
+                  ></textarea>
+                </div>
+
+                <div class="pt-1">
+                  <div class="flex items-center justify-between gap-2 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                    <label class="flex items-center cursor-pointer">
+                      <input
+                        type="checkbox"
+                        name="privacy_consent"
+                        required
+                        class="w-4 h-4 text-blue-600 border-slate-300 rounded focus:ring-blue-600"
+                      />
+                      <span class="ml-2.5 text-sm font-bold text-slate-700">개인정보 수집 및 이용에 동의합니다. (필수)</span>
+                    </label>
+                    <button
+                      type="button"
+                      onclick="togglePrivacy()"
+                      id="privacy-toggle-btn"
+                      class="text-xs font-semibold text-slate-600 bg-slate-200/80 px-2.5 py-1.5 rounded-lg hover:bg-slate-300/80 transition shrink-0 whitespace-nowrap"
+                    >
+                      자세히보기 ▼
+                    </button>
+                  </div>
+                  <div id="privacy-content" class="hidden mt-2 p-3.5 bg-slate-100 rounded-xl text-xs text-slate-600 leading-relaxed border border-slate-200">
+                    가상화 기반 Solution Engineer Academy 수강 상담 신청을 위해 다음과 같이 개인정보 수집 및 이용합니다.<br />
+                    - 수집목적 : 과정 안내 및 입학·국비지원 상담<br />
+                    - 수집항목 : 이름, 생년, 연락처, 문의내용<br />
+                    - 보유기간 : 상담 완료 후 60일
+                  </div>
+                </div>
+
+                <p id="form-error" role="alert" class="hidden text-sm font-semibold text-rose-600"></p>
+
+                <button
+                  type="submit"
+                  class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white py-4 rounded-xl font-extrabold text-base sm:text-lg shadow-lg shadow-blue-600/20 transition-all flex items-center justify-center mt-2"
+                >
+                  수강 상담 신청하기
+                </button>
+                <p class="text-center text-xs text-slate-400 mt-2">개인정보는 상담 목적으로만 사용되며 안전하게 보호됩니다.</p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 푸터 -->
+  <footer class="bg-[#f4f8ff] border-t border-blue-100 py-10 text-xs sm:text-sm text-slate-600">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-3">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <p class="font-extrabold text-slate-900">굿모닝아이텍(주) × 한국정보교육원</p>
+        <p class="font-semibold text-slate-700">가상화 기반 Solution Engineer Academy · K-디지털 트레이닝 첨단산업·디지털 선도기업 아카데미</p>
+      </div>
+      <p class="text-slate-600">선도기업 굿모닝아이텍(주) · 운영지원기관 대한상공회의소 · 파트너기관 한국정보교육원</p>
+      <p class="text-slate-600">파트너기관 한국정보교육원 · 고용노동부 BHA(Best HRD Academy) 및 우수훈련기관 인증(2023.01~2027.12)</p>
+      <div class="border-t border-blue-200/70 pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+        <p class="text-slate-400">본 페이지의 일정·인원·채용 목표는 2027년 운영계획 기준이며, 확정 내용은 모집공고를 따릅니다.</p>
+        <p class="font-semibold text-slate-600">홈페이지운영담당자: 이진호</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 인터랙션 스크립트 -->
+  <script>
+    // 1. 8대 정규교과 데이터
+    const allSubjects = [
+      { id: 's1', tag: '기초', name: '온프레미스 인프라 구성', hours: 100, theory: 30, lab: 70, desc: '서버 하드웨어 구조, Linux/Windows OS 설치, TCP/IP 네트워크, VLAN·라우팅 등 온프레미스 인프라 기반 구축' },
+      { id: 's2', tag: '기초', name: '온프레미스 애플리케이션 서비스', hours: 100, theory: 30, lab: 70, desc: 'Web·WAS·DB 3티어 서비스 환경, Active Directory(AD), DNS, 로드밸런싱 및 보안 정책 구성' },
+      { id: 's3', tag: '확장', name: '클라우드 네이티브 애플리케이션 기초', hours: 80, theory: 24, lab: 56, desc: 'Docker 컨테이너 엔진, 이미지 빌드 및 최적화, Compose 기반 멀티 컨테이너 애플리케이션 구성' },
+      { id: 's4', tag: '기초', name: '클라우드 인프라 관리 환경 구성', hours: 50, theory: 16, lab: 34, desc: '인프라 운영 자동화를 위한 스크립팅, Git 버전 관리, IaC 및 모니터링 기초 환경 구성' },
+      {
+        id: 's5', tag: '핵심', name: '프라이빗 클라우드 인프라', hours: 150, theory: 45, lab: 105,
+        desc: 'ESXi·VCSA·vSAN 기반 프라이빗 클라우드 설계·운영 및 자동화 핵심 과정',
+        bullets: [
+          'ESXi 서버 및 VCSA 구성, VM 라이프사이클 관리',
+          'vMotion · DRS 기반 워크로드 이동과 부하분산',
+          'vSAN OSA/ESA 구성 비교, 스토리지 정책 (FTM · FTT)',
+          'vSAN Stretched Cluster (Active-Active DC)',
+          'VAAI/Reclaim 스토리지 효율화, Snapshot 구조',
+          'Customization Specification 기반 VM 배포 표준화',
+          '분산스위치 오버레이 네트워크, Ansible 가상화 자동화'
+        ]
+      },
+      { id: 's6', tag: '확장', name: '클라우드 네이티브 애플리케이션 실행 환경 구성', hours: 60, theory: 18, lab: 42, desc: 'Kubernetes 클러스터 구축, Pod·Service·Ingress 운영, 워크로드 스케일링 및 배포 파이프라인' },
+      { id: 's7', tag: '확장', name: '퍼블릭 클라우드 인프라 (AWS)', hours: 50, theory: 18, lab: 32, desc: 'VPC 네트워크 설계, EC2·ALB·Auto Scaling, IAM 보안, 온프레미스-클라우드 하이브리드 연계' },
+      { id: 's8', tag: '운영', name: '백업 및 모니터링', hours: 30, theory: 10, lab: 20, desc: 'Veeam 기반 가상머신 백업·복구, 장애 시나리오 재현 및 Site B 재해복구(DR), 통합 모니터링 체계 구축' }
+    ];
+
+    // 2. 월별 커리큘럼 로드맵 상세
+    const monthDetails = {
+      1: {
+        header: '1월차 · 160H',
+        title: '네트워크·서버 기초와 서비스 구성',
+        items: [
+          { name: '온프레미스 인프라 구성', hours: '100H' },
+          { name: '온프레미스 애플리케이션 서비스', hours: '58H' },
+          { name: '재량교과', hours: '2H' }
+        ]
+      },
+      2: {
+        header: '2월차 · 160H',
+        title: '컨테이너와 Active Directory',
+        items: [
+          { name: '온프레미스 애플리케이션 서비스 (심화·AD)', hours: '42H' },
+          { name: '클라우드 네이티브 애플리케이션 기초', hours: '80H' },
+          { name: '클라우드 인프라 관리 환경 구성', hours: '35H' },
+          { name: '기업방문·재량교과', hours: '3H' }
+        ]
+      },
+      3: {
+        header: '3월차 · 160H',
+        title: '1차 프로젝트 (가상화 기반 3티어 웹서비스 구축)',
+        items: [
+          { name: '클라우드 인프라 관리 환경 구성', hours: '15H' },
+          { name: '1차 가상화 기반 서비스 구축 프로젝트', hours: '120H' },
+          { name: '프라이빗 클라우드 인프라 착수', hours: '20H' },
+          { name: '기업방문·재량교과', hours: '5H' }
+        ]
+      },
+      4: {
+        header: '4월차 · 160H',
+        title: 'vSphere · vSAN 프라이빗 클라우드 집중',
+        items: [
+          { name: '프라이빗 클라우드 인프라 (ESXi · VCSA · vSAN · 분산스위치 · Ansible)', hours: '130H' },
+          { name: '클라우드 네이티브 애플리케이션 실행 환경 구성 착수', hours: '25H' },
+          { name: '기업방문·재량교과', hours: '5H' }
+        ]
+      },
+      5: {
+        header: '5월차 · 165H',
+        title: 'Kubernetes · AWS · 백업, 2차 프로젝트 착수',
+        items: [
+          { name: '클라우드 네이티브 애플리케이션 실행 환경 구성', hours: '35H' },
+          { name: '퍼블릭 클라우드 인프라 (AWS)', hours: '50H' },
+          { name: '백업 및 모니터링', hours: '30H' },
+          { name: '2차 시나리오별 심화 프로젝트 착수', hours: '45H' },
+          { name: '기업방문·재량교과', hours: '5H' }
+        ]
+      },
+      6: {
+        header: '6월차 · 160H',
+        title: '2차 프로젝트 (하이브리드 · 고가용성 · 자동화 · BC/DR)',
+        items: [
+          { name: '2차 팀별 특화 시나리오 구축 및 검증 프로젝트', hours: '155H' },
+          { name: '최종발표회 및 HR 채용전형 연계 평가', hours: '5H' }
+        ]
+      }
+    };
+
+    function selectMonth(m) {
+      document.querySelectorAll('.month-card').forEach((card) => {
+        const isCurrent = Number(card.dataset.month) === m;
+        card.className = isCurrent
+          ? 'month-card text-left p-4 rounded-2xl border-2 border-blue-600 bg-white shadow-sm transition-all'
+          : 'month-card text-left p-4 rounded-2xl border border-blue-100 bg-white/80 hover:bg-white transition-all';
+        card.querySelector('span').className = isCurrent
+          ? 'text-xs font-extrabold text-blue-600 block mb-1'
+          : 'text-xs font-extrabold text-slate-400 block mb-1';
+      });
+
+      const data = monthDetails[m];
+      document.getElementById('month-detail-panel').innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-100">
+          <div>
+            <span class="text-xs font-extrabold text-blue-600">${data.header}</span>
+            <h4 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">${data.title}</h4>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          ${data.items.map((item) => `
+            <div class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+              <span class="text-sm font-bold text-slate-800">${item.name}</span>
+              <span class="text-xs font-extrabold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-lg tabular-nums shrink-0 ml-2">${item.hours}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // 3. 교과목 상세 비례 막대 & 아코디언 렌더링
+    function renderSubjects() {
+      const container = document.getElementById('subject-accordion');
+      container.innerHTML = allSubjects.map((s) => {
+        const isOpenDefault = s.id === 's5';
+        const theoryPct = (s.theory / 150) * 100;
+        const labPct = (s.lab / 150) * 100;
+        const tagColor = s.tag === '핵심' ? 'bg-blue-600 text-white' : s.tag === '확장' ? 'bg-indigo-100 text-indigo-800' : s.tag === '운영' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-700';
+
+        return `
+          <div class="border ${isOpenDefault ? 'border-blue-300 bg-blue-50/30' : 'border-slate-200/80 bg-white'} rounded-2xl overflow-hidden transition-all">
+            <button type="button" onclick="toggleSubject('${s.id}')" class="w-full p-4 sm:p-5 text-left flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold shrink-0 ${tagColor}">${s.tag}</span>
+                <span class="text-sm sm:text-base font-extrabold text-slate-900">${s.name}</span>
+              </div>
+              <div class="flex items-center gap-3 md:w-1/2 shrink-0">
+                <div class="flex-1 h-3 bg-slate-100 rounded-full overflow-hidden flex">
+                  <div class="bg-blue-300 h-full" style="width: ${theoryPct}%"></div>
+                  <div class="bg-blue-600 h-full" style="width: ${labPct}%"></div>
+                </div>
+                <span class="text-sm font-extrabold text-blue-700 tabular-nums w-12 text-right">${s.hours}H</span>
+                <i data-lucide="chevron-down" id="chev-${s.id}" class="w-4 h-4 text-slate-400 transition-transform ${isOpenDefault ? 'rotate-180' : ''}"></i>
+              </div>
+            </button>
+            <div id="body-${s.id}" class="${isOpenDefault ? '' : 'hidden'} px-5 pb-5 pt-1 border-t border-slate-100 text-sm text-slate-600">
+              <p class="text-xs font-bold text-blue-600 mb-2">이론 ${s.theory}H · 실기 ${s.lab}H</p>
+              ${s.bullets
+                ? `<ul class="grid grid-cols-1 md:grid-cols-2 gap-2 text-slate-700 font-medium">
+                    ${s.bullets.map((b) => `<li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-blue-600 shrink-0 mt-0.5"></i><span>${b}</span></li>`).join('')}
+                   </ul>`
+                : `<p class="leading-relaxed">${s.desc}</p>`
+              }
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleSubject(id) {
+      const body = document.getElementById(`body-${id}`);
+      const chev = document.getElementById(`chev-${id}`);
+      body.classList.toggle('hidden');
+      chev.classList.toggle('rotate-180');
+    }
+
+    // 4. 프로젝트 탭 데이터
+    const projectData = {
+      p1: {
+        badge: '1차 가상화 기반 서비스 구축 프로젝트 · 120H',
+        title: '가상화 (VM + Container) 기반 3티어 웹서비스 구축',
+        summary: '정규교과에서 배운 가상화, 리눅스 서버, 네트워크, Windows Server·AD, 컨테이너를 하나의 서비스 흐름으로 연결합니다. 기능 개발보다 인프라 구성과 연계 검증에 집중합니다.',
+        tasks: [
+          'VM과 Container로 Web · WAS · DB 3티어 배포 환경 구축',
+          'SSL 기반 부하분산(LB), AD 연동 인증 구성',
+          'FastAPI 기반 서비스 적용과 MSA 개념 구성',
+          '운영 점검, 장애 대응, 기본 백업·복구 절차 수행'
+        ],
+        deliverables: ['시스템 구성도', '구축 결과보고서', '운영 절차서', '발표자료'],
+        caseTitle: '손해보험사 Private Cloud 통합 서비스 포털 구축',
+        caseDesc: '기존 vCenter 환경 위 IaaS 포털 구축. 자원 셀프서비스 신청·승인·회수, AD/SSO 연계 인증, 클러스터별 모니터링',
+        tags: ['vSphere 실습환경', 'Docker', 'FastAPI', 'LLM 활용 코드 작성'],
+        showDiagram: true
+      },
+      p2_hybrid: {
+        badge: '2차 팀별 심화 프로젝트 · 200H',
+        title: '온프레미스(vSphere) + 퍼블릭 클라우드(AWS) 하이브리드 인프라 구축',
+        summary: '프라이빗 클라우드와 AWS 퍼블릭 클라우드를 VPN/네트워크로 연결하고, 트래픽 급증 시 클라우드로 워크로드를 확장하는 하이브리드 아키텍처를 구현합니다.',
+        tasks: [
+          'vSphere 프라이빗 클라우드와 AWS VPC 간 하이브리드 네트워크 연동',
+          'Kubernetes 기반 마이크로서비스 멀티 환경 배포',
+          '하이브리드 통합 모니터링 및 비용·자원 최적화 정책 수립',
+          '장애 발생 시 트래픽 우회 및 복구 시나리오 검증'
+        ],
+        deliverables: ['하이브리드 아키텍처 설계서', '구축 결과보고서', '운영 절차서', '최종 발표자료'],
+        caseTitle: '금융·제조사 하이브리드 클라우드 전환 구축 사례',
+        caseDesc: '핵심 기간계는 온프레미스 vSphere에 유지하고, 대외 채널 및 분석 워크로드는 AWS로 연계 확장한 하이브리드 인프라 구축',
+        tags: ['vSphere', 'AWS VPC', 'Kubernetes', 'Hybrid Cloud'],
+        showDiagram: false
+      },
+      p2_ha: {
+        badge: '2차 팀별 심화 프로젝트 · 200H',
+        title: '무중단 고가용성(HA) 가상화 클러스터 및 스토리지 설계',
+        summary: '단일 장애점(SPOF)을 제거한 vSphere HA/DRS 및 vSAN 클러스터를 구성하고, 실제 하드웨어·네트워크 장애 주입 테스트로 무중단 연속성을 검증합니다.',
+        tasks: [
+          'vSphere HA · DRS 클러스터 및 분산스위치(VDS) 이중화 구성',
+          'vSAN 스토리지 정책(FTT/FTM) 기반 데이터 가용성 확보',
+          '호스트 다운·네트워크 단절 등 장애 시나리오 재현 및 복구 시간 측정',
+          '장애 분석 보고서(RCA) 및 표준 운영 절차서(SOP) 작성'
+        ],
+        deliverables: ['고가용성 아키텍처 구성도', '장애 시나리오 검증 보고서', '운영 절차서', '최종 발표자료'],
+        caseTitle: '공공·금융권 핵심 업무 가상화 고가용성 클러스터 고도화',
+        caseDesc: '노후 물리 서버 환경을 vSphere·vSAN 기반 고가용성 클러스터로 통합하여 무중단 서비스 가용성을 확보한 구축 사례',
+        tags: ['vSphere HA/DRS', 'vSAN FTT/FTM', '분산스위치', '장애재현 검증'],
+        showDiagram: false
+      },
+      p2_auto: {
+        badge: '2차 팀별 심화 프로젝트 · 200H',
+        title: 'Ansible · IaC 기반 가상화 인프라 프로비저닝 및 운영 자동화',
+        summary: '수작업으로 반복되던 VM 배포, OS 보안 설정, 패치 및 서비스 구성을 코드화(IaC)하여 표준화된 자동 배포 파이프라인을 구축합니다.',
+        tasks: [
+          'Customization Specification과 Ansible을 연계한 VM 자동 프로비저닝',
+          'OS 초기 설정·보안 하드닝·미들웨어 자동 배포 Playbook 개발',
+          'Git 기반 인프라 코드 형상관리 및 변경 이력 추적',
+          '자동화 전·후 구축 소요시간 비교 및 운영 표준화 문서화'
+        ],
+        deliverables: ['자동화 파이프라인 구성도', 'Ansible Playbook 코드북', '구축 결과보고서', '최종 발표자료'],
+        caseTitle: '대기업 IT 인프라 표준 VM 자동 배포 및 운영 자동화',
+        caseDesc: '수백 대 규모의 신규 VM 요청을 템플릿 및 Ansible 자동화로 표준화하여 배포 시간과 휴먼 에러를 획기적으로 줄인 사례',
+        tags: ['Ansible', 'Customization Spec', 'IaC', 'Git'],
+        showDiagram: false
+      },
+      p2_bcdr: {
+        badge: '2차 팀별 심화 프로젝트 · 200H',
+        title: '재해복구(BC/DR) 및 Veeam 기반 엔터프라이즈 백업 체계 구축',
+        summary: '주 센터(Site A)와 재해복구 센터(Site B) 간 데이터 복제 및 Veeam 백업·복구 체계를 구축하고, RPO/RTO 목표 달성 여부를 모의훈련으로 검증합니다.',
+        tasks: [
+          'vSAN Stretched Cluster 및 Site A ↔ Site B 재해복구 아키텍처 구성',
+          'Veeam Backup & Replication 기반 증분 백업 및 소산 정책 수립',
+          '랜섬웨어·센터 장애 가정 모의 재해복구(DR) 전환 훈련 수행',
+          'RPO/RTO 측정 결과서 및 비상복구 매뉴얼 작성'
+        ],
+        deliverables: ['BC/DR 아키텍처 구성도', 'DR 모의훈련 결과보고서', '비상복구 절차서', '최종 발표자료'],
+        caseTitle: '금융·유통사 재해복구(DR) 센터 및 통합 백업 고도화',
+        caseDesc: '주 전산센터 장애 시에도 핵심 서비스가 즉시 Site B로 전환되도록 vSAN Stretched Cluster와 Veeam 백업을 통합 구축한 사례',
+        tags: ['vSAN Stretched Cluster', 'Veeam Backup', 'Site B DR', 'RPO/RTO'],
+        showDiagram: false
+      }
+    };
+
+    function selectProject(key) {
+      document.querySelectorAll('.proj-tab').forEach((btn) => {
+        const active = btn.dataset.proj === key;
+        btn.className = active
+          ? 'proj-tab p-4 rounded-2xl border-2 border-blue-600 bg-white text-left shadow-sm transition-all'
+          : 'proj-tab p-4 rounded-2xl border border-blue-100 bg-white/85 hover:bg-white text-left transition-all';
+        btn.querySelector('span:first-child').className = active
+          ? 'text-lg sm:text-xl font-extrabold text-blue-600 tabular-nums block'
+          : 'text-lg sm:text-xl font-extrabold text-slate-800 tabular-nums block';
+      });
+
+      const p = projectData[key];
+      const diagramHtml = p.showDiagram ? `
+        <div class="mt-6 p-5 rounded-2xl bg-slate-900 text-white">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs font-extrabold text-sky-400 uppercase">구성 예시도 · vSphere Cluster</span>
+            <span class="text-[11px] text-slate-400">3-Tier Web Service Architecture</span>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-5 gap-3 items-center text-center text-xs">
+            <div class="p-3 rounded-xl bg-slate-800 border border-slate-700">
+              <p class="font-extrabold text-sky-300 mb-1">Client</p>
+              <p class="text-slate-400">사용자 요청</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-800 border border-blue-500/60">
+              <p class="font-extrabold text-blue-300 mb-1">LB (SSL 종료)</p>
+              <p class="text-slate-400">부하분산 · HTTPS</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-800 border border-emerald-500/60">
+              <p class="font-extrabold text-emerald-300 mb-1">Web VM 1 · Web VM 2</p>
+              <p class="text-slate-400">이중화 웹 티어</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-800 border border-indigo-500/60">
+              <p class="font-extrabold text-indigo-300 mb-1">WAS (MSA)</p>
+              <p class="text-slate-300">FastAPI ① · ② · ③</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-800 border border-amber-500/60 space-y-1.5">
+              <div class="p-1.5 rounded-lg bg-slate-900/90 font-extrabold text-amber-300">DB VM</div>
+              <div class="p-1.5 rounded-lg bg-slate-900/90 font-bold text-slate-300">AD · DNS (인증·이름해석)</div>
+            </div>
+          </div>
+        </div>
+      ` : '';
+
+      document.getElementById('project-detail-box').innerHTML = `
+        <span class="inline-block px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-extrabold mb-3">${p.badge}</span>
+        <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-2">${p.title}</h3>
+        <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">${p.summary}</p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 space-y-5">
+            <div>
+              <h4 class="text-sm font-extrabold text-slate-900 mb-2.5">수행 과업</h4>
+              <ul class="space-y-2 text-sm text-slate-700 font-medium">
+                ${p.tasks.map((t) => `<li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-blue-600 shrink-0 mt-0.5"></i><span>${t}</span></li>`).join('')}
+              </ul>
+            </div>
+            <div>
+              <h4 class="text-sm font-extrabold text-slate-900 mb-2">제출 산출물</h4>
+              <div class="flex flex-wrap gap-2">
+                ${p.deliverables.map((d) => `<span class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold">${d}</span>`).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 p-5 rounded-2xl bg-blue-50/70 border border-blue-200/80 flex flex-col justify-between">
+            <div>
+              <span class="text-xs font-extrabold text-blue-600 block mb-1">선도기업 수행 사례</span>
+              <h4 class="text-base sm:text-lg font-extrabold text-slate-900 mb-2">${p.caseTitle}</h4>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4">${p.caseDesc}</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${p.tags.map((tag) => `<span class="px-2.5 py-1 rounded-lg bg-white border border-blue-200 text-xs font-bold text-blue-700">${tag}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+        ${diagramHtml}
+      `;
+      lucide.createIcons();
+    }
+
+    // 5. 간단 적합도 확인 로직
+    const fitState = { edu: null, exp: null, major: null, study: null };
+    function setFit(group, val) {
+      fitState[group] = val;
+      document.querySelectorAll(`.fit-btn[data-fit-group="${group}"]`).forEach((btn) => {
+        const selected = btn.dataset.fitVal === val;
+        btn.className = selected
+          ? 'fit-btn py-2.5 px-3 rounded-xl border-2 border-blue-600 bg-blue-50 font-bold text-blue-700 transition'
+          : 'fit-btn py-2.5 px-3 rounded-xl border border-slate-200 font-semibold text-slate-700 hover:bg-slate-50 transition';
+      });
+
+      const resEl = document.getElementById('fit-result');
+      if (!fitState.edu || !fitState.exp || !fitState.major || !fitState.study) {
+        resEl.className = 'mt-5 p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-semibold text-slate-500';
+        resEl.textContent = '나머지 항목을 모두 선택하면 결과가 표시됩니다.';
+        return;
+      }
+
+      if (fitState.edu === 'high' && fitState.exp === 'no') {
+        resEl.className = 'mt-5 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs sm:text-sm font-bold text-amber-900 leading-relaxed';
+        resEl.textContent = '고등학교 졸업자의 경우 IT 분야 실무 경력 확인이 필요합니다. 세부 경력 및 지원 가능 여부는 사전 상담을 통해 확인해 보세요.';
+      } else {
+        const bonusCount = [fitState.exp === 'yes', fitState.major === 'it', fitState.study === 'yes'].filter(Boolean).length;
+        resEl.className = 'mt-5 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm font-bold text-emerald-900 leading-relaxed';
+        resEl.textContent = bonusCount >= 1
+          ? `기본 지원 자격을 충족하며 우대 요소(${bonusCount}개)를 보유하고 계십니다! 수강 상담을 통해 선발 전형을 준비해 보세요.`
+          : '기본 지원 자격을 충족합니다! 비전공자·입문자도 선발 후 사전학습 자료가 제공되니 부담 없이 상담을 신청해 보세요.';
+      }
+    }
+
+    // 6. 자주 묻는 질문 (FAQ) 아코디언
+    const faqs = [
+      {
+        q: '비전공자도 지원할 수 있나요?',
+        a: '네, 비전공자도 지원할 수 있습니다. 선발 과정에서는 학습의지와 취업의지, 성장 가능성을 가장 중요하게 평가하며, 선발 후 기초가 필요한 훈련생에게는 사전학습 자료를 제공합니다.'
+      },
+      {
+        q: '학력 기준이 따로 있나요?',
+        a: '전문학사·학사 졸업(예정)자 이상이 기본 지원 대상입니다. 고등학교 졸업자의 경우 IT 분야 실무 경력이 있으면 지원 가능하며, 사전 상담에서 경력 사항을 확인해 드립니다.'
+      },
+      {
+        q: '수료하면 굿모닝아이텍(주)에 채용되나요?',
+        a: '수료생 전원이 굿모닝아이텍(주) HR 채용 검토 인력풀에 등록되며, 굿모닝아이텍(주) 및 참여기업 채용 지원 시 서류전형이 면제됩니다. 연간 훈련인원 40명 중 20명(상반기 10명·하반기 10명) 채용을 목표로 운영합니다.'
+      },
+      {
+        q: '굿모닝아이텍(주)에 채용되지 않으면 어떻게 되나요?',
+        a: '기수당 20명 전원의 취업을 목표로 하며, 가상화 인프라 분야 유관기업 채용연계(5~9명)와 일반기업 취업지원(1~5명)을 통해 수료 후에도 지속적인 취업상담·채용정보 제공·고용유지 관리를 지원합니다.'
+      },
+      {
+        q: '훈련은 어디서, 어떤 방식으로 진행되나요?',
+        a: '서울 관악구 봉천로 227 한국정보교육원(당곡역 2번출구)에서 100% 집체 오프라인으로 진행됩니다. 교육시간은 평일 09:00~18:00이며, 시뮬레이터가 아닌 실제 물리 서버·스토리지·네트워크 장비로 실습합니다.'
+      },
+      {
+        q: '국민내일배움카드가 꼭 필요한가요?',
+        a: '네, K-디지털 트레이닝 과정이므로 국민내일배움카드 발급 가능자여야 참여할 수 있습니다. 현재 카드를 보유하고 있지 않더라도 사전 상담을 신청하시면 발급 절차를 자세히 안내해 드립니다.'
+      }
+    ];
+
+    function renderFaqs() {
+      const list = document.getElementById('faq-list');
+      list.innerHTML = faqs.map((item, idx) => `
+        <div class="bg-white/95 border border-blue-100 rounded-2xl overflow-hidden shadow-xs">
+          <button type="button" onclick="toggleFaq(${idx})" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4">
+            <span class="text-base sm:text-lg font-extrabold text-slate-900">Q. ${item.q}</span>
+            <i data-lucide="chevron-down" id="faq-chev-${idx}" class="w-5 h-5 text-blue-600 shrink-0 transition-transform"></i>
+          </button>
+          <div id="faq-body-${idx}" class="hidden px-6 pb-5 pt-1 border-t border-slate-100 text-sm sm:text-base text-slate-600 leading-relaxed">
+            ${item.a}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleFaq(idx) {
+      document.getElementById(`faq-body-${idx}`).classList.toggle('hidden');
+      document.getElementById(`faq-chev-${idx}`).classList.toggle('rotate-180');
+    }
+
+    // 7. 초기 렌더링 실행
+    selectMonth(1);
+    renderSubjects();
+    selectProject('p1');
+    renderFaqs();
+    lucide.createIcons();
+
+    // 8. 양방향 스크롤 애니메이션
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        } else {
+          entry.target.classList.remove('active');
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+    // 9. 개인정보 동의 상세보기 토글
+    function togglePrivacy() {
+      const content = document.getElementById('privacy-content');
+      const btn = document.getElementById('privacy-toggle-btn');
+      if (content.classList.contains('hidden')) {
+        content.classList.remove('hidden');
+        btn.innerText = '자세히보기 ▲';
+      } else {
+        content.classList.add('hidden');
+        btn.innerText = '자세히보기 ▼';
+      }
+    }
+
+    // 10. 폼 초기화 및 제출 처리 (InputHaven 연동 및 낙관적 UI)
+    function resetConsultForm() {
+      const form = document.getElementById('consult-form');
+      form.reset();
+      document.getElementById('success-message').classList.add('hidden');
+      form.classList.remove('hidden');
+    }
+
+    document.getElementById('consult-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const form = e.target;
+      const errorEl = document.getElementById('form-error');
+      errorEl.classList.add('hidden');
+
+      const phoneVal = form.phone.value.replace(/[^0-9]/g, '');
+      if (phoneVal.length < 9) {
+        errorEl.textContent = '올바른 연락처 번호를 입력해주세요.';
+        errorEl.classList.remove('hidden');
+        return;
+      }
+
+      const formData = new FormData(form);
+
+      // 낙관적 UI: 즉시 완료 화면 전환
+      form.classList.add('hidden');
+      document.getElementById('success-message').classList.remove('hidden');
+
+      // 백그라운드 전송 (keepalive: true)
+      fetch('https://inputhaven.com/api/v1/submit', {
+        method: 'POST',
+        body: formData,
+        keepalive: true
+      }).catch((err) => console.error('Form submission error:', err));
+    });
+  </script>
+</body>
+</html>
